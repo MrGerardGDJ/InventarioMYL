@@ -378,6 +378,15 @@ alguna carta de `leyendas_primera_era_4_0`, hay que corregirla a mano en
 
 ## Registro de cambios
 
+### 2026-11-27 (133ª iteración) — «Ediciones sueltas»: limpiar la Toolkit Justa fantasma
+
+- El dueño veía una edición «toolkit_justa» a medio hacer que no aparecía en «Mis ediciones» para borrarla. Causa: el catálogo unificó en agosto Toolkit Justa y Puertas del Valhalla dentro de `toolkit_primera_era_2024` (ver 2026-08-09), pero el dueño había **editado** antes esas cartas desde su ficha; cada edición guarda una carta manual con el **mismo id** que la oficial (`129-0NN`) y con `edition: "toolkit_justa"`. Esas copias pisan a las del catálogo y forman una edición sin ficha en «Mis ediciones» (el filtro mostraba el slug crudo `toolkit_justa`), así que no había botón para borrarla.
+- **Nuevo en el gestor de Ediciones: sección «Ediciones sueltas»** (`looseEditions()` / `deleteLooseEditionFlow()` en `js/app.js`): agrupa las cartas manuales cuya edición no está ni en `editions.json` ni en «Mis ediciones», dice cuántas son copias editadas del catálogo y permite eliminarlas. Al borrar, las copias editadas vuelven a la versión oficial **con sus cantidades intactas** (el inventario va por id); las cartas que no existen en el catálogo se borran del todo y el aviso lo dice.
+- `js/store.js`: `EDITION_ALIASES` en `migrateCollection` — una colección creada con `toolkit_justa` o `toolkit_puertas_del_valhalla` pasa a apuntar a `toolkit_primera_era_2024` (sin duplicar).
+- Bug encontrado al probar: el enlace de botones de la lista de ediciones (`.ed-row`) asumía que toda fila tenía «Editar»; ahora se limita a `.ed-row[data-slug]`.
+- Probado con Playwright simulando el caso (2 cartas editadas `129-010/011` con slug viejo + 1 inventada + colección vieja): la sección aparece, se elimina, el filtro de edición ya no muestra `toolkit_justa`, la cantidad de Justa (3) se conserva y la colección queda en Toolkit Primera Era 2024.
+- Hallazgo aparte: el workflow semanal `scrape-data.yml` **nunca se ha ejecutado** (0 corridas) y `scrape-oraculo.yml` ni figura en Actions: la rama por defecto del repo es `claude/myl-card-inventory-app-hx8z9d`, no `main`, y GitHub solo programa desde la rama por defecto. Solución (la hace el dueño): Settings → General → Default branch → `main`. `data/cards.json` sigue siendo del 2026-08-09.
+
 ### 2026-11-12 (132ª iteración) — Colección Legendaria Ragnarok (CLRG): 3 cartas registradas, pendientes de verificar
 
 - Consulta del dueño: ¿hay cartas con código `CLRG`? No había. Según el dueño (información de Gemini; el enlace compartido solo llevaba a la página «Colección Legendaria» del wiki, que describe la serie —productos especiales desde jun 2018, 10 cartas icónicas por edición— pero **no lista las cartas ni los códigos CLRG**, y no existe página de la de Ragnarok), el producto reimprime 10 cartas de Ragnarok con numeración `CLRG-01…10`; se conocen solo 3: **Naglfar (CLRG-01), Nanna (CLRG-03), Hodur (CLRG-04)** (y se mencionó Fuente de Urd sin número).
