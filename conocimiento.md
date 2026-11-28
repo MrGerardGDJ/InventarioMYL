@@ -378,6 +378,13 @@ alguna carta de `leyendas_primera_era_4_0`, hay que corregirla a mano en
 
 ## Registro de cambios
 
+### 2026-11-28 (134ª iteración) — Imágenes del wiki que no salían en el PDF (Du Han, El Dorado…): el CDN bloquea por Referer
+
+- El dueño exportó en PDF las cartas que le faltan de Leyendas 4.0 y 2 salían sin imagen (reportó Du Han LPE4-014 y El Dorado). Diagnóstico con el sitio publicado: `static.wikia.nocookie.net` responde **404 con una imagen de relleno de 300×171** cuando la petición lleva `Referer` de otro sitio (`curl -e https://mrgerardgdj.github.io/...` → 404/1976 bytes; sin Referer → 200 con `Access-Control-Allow-Origin: *`). Afecta a las **1.059 cartas de `custom-cards.json` que enlazan imágenes del wiki** (56 de ellas de LPE4), en la grilla y sobre todo en el PDF (que vuelve a pedirlas con un parámetro anti-caché, así que no reusa lo que el navegador tuviera guardado).
+- Solución: `<meta name="referrer" content="no-referrer">` en `index.html`. Con eso el wiki sirve la imagen real y con CORS. Se descartó descargar y alojar las 1.059 imágenes (~300 KB c/u, ~300 MB).
+- Verificado con Playwright cargando las 56 de LPE4 con `crossOrigin` + canvas como el PDF: antes todas devolvían el relleno de 300×171; después cargan en tamaño real (709 px de ancho). En este entorno de pruebas 1–2 fallan de forma intermitente por la red del sandbox (`ERR_BLOCKED_BY_ORB` / error HTTP/2 al primer intento) y cargan al reintentar; el PDF ya reintenta cada imagen 5 veces.
+- La imagen de El Dorado #087 (`mylserena/…_87_el_dorado.jpg`) se sirve bien desde GitHub Pages (200, 1116×1600). Si sigue sin verse, puede ser la otra El Dorado (LPE4-324, del wiki, corregida con este cambio) o una copia editada de la carta guardada en la cuenta del dueño (ver «Ediciones sueltas»).
+
 ### 2026-11-27 (133ª iteración) — «Ediciones sueltas»: limpiar la Toolkit Justa fantasma
 
 - El dueño veía una edición «toolkit_justa» a medio hacer que no aparecía en «Mis ediciones» para borrarla. Causa: el catálogo unificó en agosto Toolkit Justa y Puertas del Valhalla dentro de `toolkit_primera_era_2024` (ver 2026-08-09), pero el dueño había **editado** antes esas cartas desde su ficha; cada edición guarda una carta manual con el **mismo id** que la oficial (`129-0NN`) y con `edition: "toolkit_justa"`. Esas copias pisan a las del catálogo y forman una edición sin ficha en «Mis ediciones» (el filtro mostraba el slug crudo `toolkit_justa`), así que no había botón para borrarla.

@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- El CDN del wiki (static.wikia.nocookie.net) bloquea imágenes pedidas con
+       Referer de otro sitio (devuelve un 404 de 300×171): sin enviar Referer
+       las sirve normal y con CORS, así se ven en la app y en los PDF. -->
+  <meta name="referrer" content="no-referrer" />
   <title>Inventario MyL — Mitos y Leyendas</title>
   <meta name="description" content="Inventario, búsqueda, filtros y mazos para las cartas del juego Mitos y Leyendas (MyL)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
