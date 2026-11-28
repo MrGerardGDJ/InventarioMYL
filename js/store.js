@@ -298,9 +298,17 @@ export function replaceMyPrices(obj, origin = "local") {
    una sola vez al cargar — así el resto de la app (y una colección que venga
    de la nube de otro dispositivo con la versión vieja) nunca necesita el
    fallback, siempre puede leer `col.editions` directo. */
+// Ediciones que el catálogo unificó en otra: una colección creada antes con el
+// slug viejo pasa a apuntar a la edición actual (sin duplicarla).
+const EDITION_ALIASES = {
+  toolkit_justa: "toolkit_primera_era_2024",
+  toolkit_puertas_del_valhalla: "toolkit_primera_era_2024",
+};
 function migrateCollection(c) {
-  if (Array.isArray(c.editions) && c.editions.length) return c;
-  return { ...c, editions: c.edition ? [c.edition] : [] };
+  const eds = Array.isArray(c.editions) && c.editions.length ? c.editions : (c.edition ? [c.edition] : []);
+  const fixed = [...new Set(eds.map((s) => EDITION_ALIASES[s] || s))];
+  if (fixed.length === eds.length && fixed.every((s, i) => s === eds[i]) && c.editions === eds) return c;
+  return { ...c, editions: fixed };
 }
 let collections = read(KEYS.collections, []).map(migrateCollection).filter((c) => c.editions.length);
 write(KEYS.collections, collections); // persiste la migración, no solo en memoria

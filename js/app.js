@@ -1491,6 +1491,11 @@ function renderEditionsModal() {
       <button class="btn small" data-ed-del>Eliminar</button>
     </div>`;
   }).join("");
+  const looseRows = looseEditions().map((g) => `<div class="ed-row ed-loose">
+      <span class="ed-name">${escapeHtml(g.name)}</span>
+      <span class="ed-meta">${g.cards.length} carta${g.cards.length === 1 ? "" : "s"}${g.overrides ? ` (${g.overrides} editada${g.overrides === 1 ? "" : "s"} del catálogo)` : ""}</span>
+      <button class="btn small" data-loose-del="${escapeAttr(g.slug)}">Eliminar</button>
+    </div>`).join("");
   box.innerHTML = `
     <button class="modal-close" data-close-ed>×</button>
     <h2>Mis ediciones</h2>
@@ -1499,9 +1504,13 @@ function renderEditionsModal() {
       <label class="field" style="flex:1;min-width:200px;margin:0"><span>Nombre de la nueva edición</span><input id="ed-new-name" type="text" placeholder="Ej: Brotherhood" /></label>
       <button class="btn primary" id="ed-create">Crear edición</button>
     </div>
-    <div class="ed-list">${rows || `<p class="muted">Aún no tienes ediciones propias.</p>`}</div>`;
+    <div class="ed-list">${rows || `<p class="muted">Aún no tienes ediciones propias.</p>`}</div>
+    ${looseRows ? `<h3 style="margin-top:18px">Ediciones sueltas</h3>
+    <p class="muted">Cartas tuyas cuya edición no existe ni en el catálogo ni en «Mis ediciones» (p. ej. ediciones que el catálogo ya unificó, como Toolkit Justa → Toolkit Primera Era 2024). Al eliminarlas, las que eran copias editadas de una carta oficial vuelven a la versión del catálogo y <b>conservan tus cantidades</b>.</p>
+    <div class="ed-list">${looseRows}</div>` : ""}`;
 
   box.querySelector("[data-close-ed]").onclick = closeEditionsModal;
+  box.querySelectorAll("[data-loose-del]").forEach((b) => { b.onclick = () => deleteLooseEditionFlow(b.dataset.looseDel); });
   box.querySelector("#ed-create").onclick = () => {
     const name = $("#ed-new-name").value.trim();
     if (!name) { showToast("Escribe el nombre de la edición"); return; }
@@ -1516,7 +1525,7 @@ function renderEditionsModal() {
     renderEditionsModal();
     showToast(`Edición «${name}» creada`);
   };
-  box.querySelectorAll(".ed-row").forEach((row) => {
+  box.querySelectorAll(".ed-row[data-slug]").forEach((row) => {
     const slug = row.dataset.slug;
     row.querySelector("[data-ed-edit]").onclick = () => { edModal = { mode: "edit", slug, csv: null }; renderEditionsModal(); };
     row.querySelector("[data-ed-del]").onclick = () => deleteEditionFlow(slug);
@@ -1536,6 +1545,37 @@ function deleteEditionFlow(slug) {
   edModal = { mode: "list", slug: null, csv: null };
   renderEditionsModal();
   showToast(`Edición «${ed.name}» eliminada`);
+}
+
+// Cartas manuales agrupadas por una edición que no está en el catálogo ni en
+// «Mis ediciones»: quedan así cuando se elimina una edición propia conservando
+// sus cartas, o cuando el catálogo unifica/renombra una edición (Toolkit Justa
+// y Puertas del Valhalla → Toolkit Primera Era 2024) y el usuario había editado
+// esas cartas antes. Sin esta lista no había cómo borrarlas desde la app.
+function looseEditions() {
+  const official = new Set(state.editions.map((e) => e.slug));
+  const baseIds = new Set((state.baseCards || []).map((c) => c.id));
+  const groups = new Map();
+  for (const c of store.getCustomCards()) {
+    const slug = c.edition || "";
+    if (official.has(slug) || store.getCustomEdition(slug)) continue;
+    const g = groups.get(slug) || groups.set(slug, { slug, name: c.editionName || slug || "(sin edición)", cards: [], overrides: 0 }).get(slug);
+    g.cards.push(c);
+    if (baseIds.has(c.id)) g.overrides++;
+  }
+  return [...groups.values()].sort((a, b) => a.name.localeCompare(b.name, "es"));
+}
+
+function deleteLooseEditionFlow(slug) {
+  const g = looseEditions().find((x) => x.slug === slug);
+  if (!g) return;
+  const propias = g.cards.length - g.overrides;
+  const aviso = propias ? `\n\n${propias} carta(s) no existen en el catálogo: se borran del todo (sus cantidades dejan de verse).` : "";
+  if (!confirm(`¿Eliminar la edición suelta «${g.name}» (${g.cards.length} cartas)?\n\nLas ${g.overrides} editadas del catálogo vuelven a su versión oficial y conservan tus cantidades.${aviso}`)) return;
+  for (const c of g.cards) store.deleteCustomCard(c.id);
+  rebuildCards(); populateFilters(); applyFilters();
+  renderEditionsModal();
+  showToast(`Edición suelta «${g.name}» eliminada`);
 }
 
 function editionCustomCards(slug) {
