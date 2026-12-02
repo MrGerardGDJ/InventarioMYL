@@ -378,6 +378,14 @@ alguna carta de `leyendas_primera_era_4_0`, hay que corregirla a mano en
 
 ## Registro de cambios
 
+### 2026-12-02 (135ª iteración) — Set Coleccionista PE: falta la 13ª (Hymir #25); full art como promocionales de Leyendas 1.0 en la carpeta
+
+- El dueño aclaró el origen de las full art (verificado en el wiki, página «Leyendas - Primera Era» → Productos y las páginas de cada producto): **Kit de Juego: Leyendas - Primera Era** (11-11-2020) trae 12 full art + 3 Buy a Box; **Kit de Juego II** (18-12-2020) otras 12 + 3; y el **Set Coleccionista Primera Era** (1 carta al azar por display desde nov. 2021) trae **13** cartas `PROMO COLECCIONISTA PE`. Nuestra edición `kit_juego_pe_fullart` (30) coincide 1 a 1 con los dos kits (mismo orden y códigos `N-126/170/174/236`, el número original sin «primera edición»).
+- A `coleccionista_pe` le faltaba la 13ª: **Hymir, PROMO COLECCIONISTA PE 25** (Aliado Abominación, coste 8, fuerza 10; datos del wiki, coinciden con el Oráculo y con Hymir de Ragnarok). Imagen alojada: `data/custom-images/wiki/coleccionista_pe_25_hymir.webp` (la original del wiki pesa 7 MB; reducida a 709 px).
+- `docs/Carpeta-PE-orden-v2.xlsx`: Leyendas 1.0 = 8 LPE + numeración + promocionales (Kit I 12, Kit I Buy a Box 3, Kit II 12, Kit II Buy a Box 3, Set Coleccionista 13), 323 cartas en 17 hojas. Las dos ediciones dejan de ir en el bloque de colecciones especiales. **Ojo: desde Extensión todo se corre 3 hojas** respecto de la versión anterior (Lootbox 2024 pasa de la hoja 53 a la 56, Leyendas 4.0 a la 61, Lootbox 2025 de la 80 a la 83).
+- En la app no se movieron las ediciones (siguen como «Kit de Juego Primera Era - Full Art» y «Set Coleccionista Primera Era»).
+- Visto de paso: Hymir de Leyendas 1.0 (#129) figura en el catálogo de la API con fuerza 1 y sin raza (debería ser 10 / Abominación); no se corrigió.
+
 ### 2026-11-28 (134ª iteración) — Imágenes del wiki que no salían en el PDF (Du Han, El Dorado…): el CDN bloquea por Referer
 
 - El dueño exportó en PDF las cartas que le faltan de Leyendas 4.0 y 2 salían sin imagen (reportó Du Han LPE4-014 y El Dorado). Diagnóstico con el sitio publicado: `static.wikia.nocookie.net` responde **404 con una imagen de relleno de 300×171** cuando la petición lleva `Referer` de otro sitio (`curl -e https://mrgerardgdj.github.io/...` → 404/1976 bytes; sin Referer → 200 con `Access-Control-Allow-Origin: *`). Afecta a las **1.059 cartas de `custom-cards.json` que enlazan imágenes del wiki** (56 de ellas de LPE4), en la grilla y sobre todo en el PDF (que vuelve a pedirlas con un parámetro anti-caché, así que no reusa lo que el navegador tuviera guardado).
