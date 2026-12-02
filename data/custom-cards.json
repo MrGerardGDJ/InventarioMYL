@@ -60395,6 +60395,24 @@
    "image": "",
    "custom": true,
    "specialId": "CLRG-04"
+  },
+  {
+   "id": "coleccionista_pe__custom__25_hymir",
+   "name": "Hymir",
+   "edition": "coleccionista_pe",
+   "editionName": "Set Coleccionista Primera Era",
+   "format": "PE",
+   "edid": "",
+   "type": "Aliado",
+   "race": "Abominación",
+   "rarity": "Promocional",
+   "cost": 8,
+   "strength": 10,
+   "ability": "Si está en tu cementerio la puedes poner en juego pagando 4 de Oro y destruyendo un aliado de fuerza 4 o superior.",
+   "flavour": "Hymir destruye con su potente mirada las colosales montañas. Al cantar el gallo Fjalar en el amanecer de Ragnarok, Hymir comandará ferozmente a todo gigante contra los dioses en la batalla decisiva en el campo de Vigrid.",
+   "image": "./data/custom-images/wiki/coleccionista_pe_25_hymir.webp",
+   "custom": true,
+   "specialId": "PROMO COLECCIONISTA PE 25"
   }
  ]
 }
