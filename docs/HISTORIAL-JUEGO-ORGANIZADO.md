@@ -4,6 +4,9 @@ Fuente: https://oraculope.cl/files/documentos/JO/AAAA-MM.pdf. Un JSON por mes (`
 
 Roles: Ganador Liga = Campeón/Ganador de Liga; Juez = Juez/Staff. Formatos: PB = Primer Bloque (PBX), PE = Primera Era (PEX).
 
+
+> **Nota (2026-12-02):** Volsung (2025-02) y Mary Bradbury (2025-03) entregadas en el J.O. son las promocionales de Mundos Perdidos ya catalogadas: **MPV 19/18** (La Saga de Volsung) y **MPS 19/18** (Horrores de Salem), según el código impreso en la carta del informativo. No son cartas «Edición Limitada JO» y no llevan código LJO. Huitzilopochtli es la misma carta que **LJO-33** (Hutzilopochtli).
+
 ## Tabla mes x cartas
 
 | Mes | Págs | Formato | Rol | Copias | Carta | Tipo |
