@@ -378,6 +378,13 @@ alguna carta de `leyendas_primera_era_4_0`, hay que corregirla a mano en
 
 ## Registro de cambios
 
+### 2026-12-02 (137ª iteración) — J.O. PE: Lagertha, Bayard, Invocación Lunar y Cabalgar el Viento
+
+- Agregadas desde el Oráculo PE (galería «Juego Organizado», láminas 121, 123, 124 y 125; texto, coste, fuerza, raza, leyenda y edición de origen de `getcarddetails`; imagen 709×1016 de la galería, alojada en `data/custom-images/oraculo/juego_organizado_pe_139…142_*.webp`). Las 4 llevan impreso «EDICIÓN LIMITADA JO»; ilustradores leídos de la carta: Ikkitouch, Juan Vásquez, Gota, Pictor.
+- Orden por lámina del Oráculo: Tuyango (120) LJO-88 → **Lagertha LJO-89** (121) → Johnny Ringo pasa a **LJO-90** (122) → **Bayard LJO-91**, **Invocación Lunar LJO-92**, **Cabalgar el Viento LJO-93** (`orden` 160–164).
+- Obtención: Bayard = Top 8 de los Torneos de Lanzamiento de la Lootbox PE 2026 (18-12-2026, versión Arte Alternativo); Invocación Lunar y Cabalgar el Viento = Top 12 y sorteo de esos torneos (blog «Lootbox Primera Era 2026»). **Lagertha: entrega sin confirmar** (no está en los informativos hasta noviembre ni en el blog); queda «J.O. 2026 (entrega por confirmar)».
+- Marco (edición de origen según el Oráculo): Lagertha y Cabalgar el Viento Ragnarok, Bayard El Reto, Invocación Lunar Mundo Gótico. Lagertha y Bayard se relacionaron en `oraculo-map.json`; Invocación Lunar y Cabalgar el Viento aún no están en nuestro `oraculo.json` (recopilado el 10-11, ellas se publicaron el 26-11): entrarán con la próxima actualización del Oráculo.
+
 ### 2026-12-02 (136ª iteración) — LJO-88…92: tres eran repetidas; Beerwolf y Tuyango a su lugar según el Oráculo
 
 - El dueño pidió revisar el orden de LJO-88…92 (las 5 que se agregaron al final al reconstruir la historia de J.O. con los informativos PDF). Al mirar cada carta: **Volsung** lleva impreso **MPV 19/18** y **Mary Bradbury** **MPS 19/18**: son las promocionales de Mundos Perdidos (La Saga de Volsung / Horrores de Salem), que ya están en el catálogo de la API (`132-020`, `130-020`); **Huitzilopochtli** es la misma carta que **LJO-33** (Hutzilopochtli, mismo texto). Se eliminaron esas 3 entradas (`juego_organizado_pe__custom__134/135/136`, con sus imágenes de `jo-pdf/` y su entrada en `oraculo-map.json`); el historial «Top Liga: mar 2025, jun 2025» pasó a LJO-33. Nota en `docs/HISTORIAL-JUEGO-ORGANIZADO.md`.
