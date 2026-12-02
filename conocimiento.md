@@ -378,6 +378,12 @@ alguna carta de `leyendas_primera_era_4_0`, hay que corregirla a mano en
 
 ## Registro de cambios
 
+### 2026-12-02 (136ª iteración) — LJO-88…92: tres eran repetidas; Beerwolf y Tuyango a su lugar según el Oráculo
+
+- El dueño pidió revisar el orden de LJO-88…92 (las 5 que se agregaron al final al reconstruir la historia de J.O. con los informativos PDF). Al mirar cada carta: **Volsung** lleva impreso **MPV 19/18** y **Mary Bradbury** **MPS 19/18**: son las promocionales de Mundos Perdidos (La Saga de Volsung / Horrores de Salem), que ya están en el catálogo de la API (`132-020`, `130-020`); **Huitzilopochtli** es la misma carta que **LJO-33** (Hutzilopochtli, mismo texto). Se eliminaron esas 3 entradas (`juego_organizado_pe__custom__134/135/136`, con sus imágenes de `jo-pdf/` y su entrada en `oraculo-map.json`); el historial «Top Liga: mar 2025, jun 2025» pasó a LJO-33. Nota en `docs/HISTORIAL-JUEGO-ORGANIZADO.md`.
+- **Beerwolf** (Ganador Liga ago 2026) y **Tuyango** (Ganador Liga oct 2026) son LJO reales. Se ubicaron según la galería «Juego Organizado» del Oráculo PE (número de lámina = orden de salida): Beerwolf 109, justo después de Calmet (108) → **LJO-75**; Tuyango 120, después de Katari/Sapa Inca (118–119) → **LJO-88**. Patrón: la carta de Ganador de Liga de un mes aparece junto a las del mes siguiente. Se corrieron los códigos LJO y el `orden` de las siguientes (Dama del Lago LJO-76 … Johnny Ringo LJO-89). Los ids no cambian.
+- El Oráculo ya trae JO que aún no tenemos: Lagertha (121), Bayard (123), Invocación Lunar (124) y Cabalgar el Viento (125) (las 3 últimas, promos del lanzamiento de la Lootbox 2026).
+
 ### 2026-12-02 (135ª iteración) — Set Coleccionista PE: falta la 13ª (Hymir #25); full art como promocionales de Leyendas 1.0 en la carpeta
 
 - El dueño aclaró el origen de las full art (verificado en el wiki, página «Leyendas - Primera Era» → Productos y las páginas de cada producto): **Kit de Juego: Leyendas - Primera Era** (11-11-2020) trae 12 full art + 3 Buy a Box; **Kit de Juego II** (18-12-2020) otras 12 + 3; y el **Set Coleccionista Primera Era** (1 carta al azar por display desde nov. 2021) trae **13** cartas `PROMO COLECCIONISTA PE`. Nuestra edición `kit_juego_pe_fullart` (30) coincide 1 a 1 con los dos kits (mismo orden y códigos `N-126/170/174/236`, el número original sin «primera edición»).
