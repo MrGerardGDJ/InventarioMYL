@@ -4222,6 +4222,50 @@ async function tryMagicLinkFromHash() {
   }
 }
 
+/* ----- Mi MyL ID (identificador de jugador para torneos: «#CL» + número) ----- */
+// Acepta lo que escriba o pegue el usuario («#CL12345», «cl 12345», «12345») y
+// devuelve solo el número; null si no queda un número válido.
+function parseMylId(raw) {
+  const t = String(raw || "").trim().replace(/^#?\s*cl\s*/i, "").replace(/[\s.-]/g, "");
+  return /^\d{1,12}$/.test(t) ? t : null;
+}
+function renderProfileModal() {
+  const num = store.getProfile().mylId || "";
+  $("#profile-id").value = num;
+  $("#profile-id-view").textContent = num ? "#CL" + num : "";
+  $("#profile-card").classList.toggle("hidden", !num);
+  $("#profile-clear").classList.toggle("hidden", !num);
+  $("#profile-error").classList.add("hidden");
+}
+function openProfileModal() { renderProfileModal(); $("#profile-modal").classList.remove("hidden"); }
+function closeProfileModal() { $("#profile-modal").classList.add("hidden"); }
+function bindProfileEvents() {
+  $("#open-profile").addEventListener("click", openProfileModal);
+  $$("[data-close-profile]").forEach((el) => el.addEventListener("click", closeProfileModal));
+  const save = () => {
+    const num = parseMylId($("#profile-id").value);
+    if (!num) { $("#profile-error").classList.remove("hidden"); $("#profile-id").focus(); return; }
+    store.setProfile({ mylId: num });
+    renderProfileModal();
+    showToast(`MyL ID guardado: #CL${num}`);
+  };
+  $("#profile-save").addEventListener("click", save);
+  $("#profile-id").addEventListener("keydown", (e) => { if (e.key === "Enter") save(); });
+  $("#profile-clear").addEventListener("click", () => {
+    if (!confirm("¿Borrar tu MyL ID guardado?")) return;
+    store.setProfile({ mylId: null });
+    renderProfileModal();
+    showToast("MyL ID borrado");
+  });
+  $("#profile-copy").addEventListener("click", async () => {
+    const txt = $("#profile-id-view").textContent;
+    try { await navigator.clipboard.writeText(txt); showToast(`Copiado: ${txt}`); }
+    catch { showToast(txt, 4000); }
+  });
+  // Si llega un cambio desde otro dispositivo con el modal abierto, se refresca
+  store.onChange(() => { if (!$("#profile-modal").classList.contains("hidden") && document.activeElement !== $("#profile-id")) renderProfileModal(); });
+}
+
 function bindSyncEvents() {
   $("#open-sync").addEventListener("click", openSyncModal);
   $$("[data-close-sync]").forEach((el) => el.addEventListener("click", closeSyncModal));
@@ -4421,6 +4465,9 @@ function bindEvents() {
 
   // Gestor de ediciones personalizadas
   bindEditionEvents();
+
+  // Mi MyL ID
+  bindProfileEvents();
 
   // Tema
   $("#theme-toggle").addEventListener("click", toggleTheme);
