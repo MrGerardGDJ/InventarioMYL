@@ -378,6 +378,13 @@ alguna carta de `leyendas_primera_era_4_0`, hay que corregirla a mano en
 
 ## Registro de cambios
 
+### 2026-12-05 (138ª iteración) — «Mi MyL ID»: guardar el identificador de torneos
+
+- Pedido del dueño: un lugar para registrar su MyL ID de torneos (formato `#CL` + número) y no olvidarlo.
+- Botón nuevo en la barra lateral (ícono de credencial, junto a sincronización; también en la barra inferior del celular) que abre el modal «Mi MyL ID»: campo con el prefijo `#CL` fijo, acepta que se pegue el ID completo (`#CL12345`, `cl 12345` o solo `12345`) y guarda solo el número; valida que sea numérico; muestra el ID guardado en grande con botón **Copiar** (portapapeles) y **Borrar**.
+- `js/store.js`: nuevo `profile` (`myl.profile.v1`, `getProfile`/`setProfile`), incluido en `getSnapshot`/`applySnapshot`, así que viaja en el respaldo JSON y en la sincronización con Supabase como el resto de los datos.
+- Probado con Playwright en escritorio y celular (iPhone 13): rechaza texto no numérico, guarda `#CL 123456` → `#CL123456`, persiste al recargar, 0 errores.
+
 ### 2026-12-02 (137ª iteración) — J.O. PE: Lagertha, Bayard, Invocación Lunar y Cabalgar el Viento
 
 - Agregadas desde el Oráculo PE (galería «Juego Organizado», láminas 121, 123, 124 y 125; texto, coste, fuerza, raza, leyenda y edición de origen de `getcarddetails`; imagen 709×1016 de la galería, alojada en `data/custom-images/oraculo/juego_organizado_pe_139…142_*.webp`). Las 4 llevan impreso «EDICIÓN LIMITADA JO»; ilustradores leídos de la carta: Ikkitouch, Juan Vásquez, Gota, Pictor.

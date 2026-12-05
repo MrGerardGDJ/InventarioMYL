@@ -14,6 +14,7 @@ const KEYS = {
   meta: "myl.meta.v1",
   custom: "myl.customcards.v1",
   myPrices: "myl.myprices.v1",
+  profile: "myl.profile.v1",
 };
 
 function read(key, fallback) {
@@ -486,6 +487,7 @@ export function getSnapshot() {
     editions: getCustomEditions(),
     customCards: getCustomCards(),
     myPrices: getMyPrices(),
+    profile: getProfile(),
     updatedAt: getUpdatedAt(),
   };
 }
@@ -504,8 +506,21 @@ export function applySnapshot(snap) {
   if (Array.isArray(snap.editions)) { customEditions = snap.editions; write(KEYS.editions, customEditions); }
   if (Array.isArray(snap.customCards)) { customCards = snap.customCards; write(KEYS.custom, customCards); }
   if (snap.myPrices && typeof snap.myPrices === "object") { myPrices = { ...snap.myPrices }; write(KEYS.myPrices, myPrices); }
+  if (snap.profile && typeof snap.profile === "object") { profile = { ...snap.profile }; write(KEYS.profile, profile); }
   if (snap.updatedAt) setUpdatedAt(snap.updatedAt);
   notify("remote");
+}
+
+/* ===== Perfil del jugador =====
+   MyL ID de torneos (formato «#CL» + número). Va en el snapshot para que viaje
+   con el respaldo JSON y la sincronización en la nube como el resto de los datos. */
+let profile = read(KEYS.profile, {});
+export function getProfile() { return { ...profile }; }
+export function setProfile(patch, origin = "local") {
+  profile = { ...profile, ...patch };
+  for (const k of Object.keys(profile)) if (profile[k] == null || profile[k] === "") delete profile[k];
+  write(KEYS.profile, profile);
+  notify(origin);
 }
 
 /* ===== Preferencias ===== */
