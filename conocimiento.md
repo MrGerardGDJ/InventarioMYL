@@ -378,6 +378,19 @@ alguna carta de `leyendas_primera_era_4_0`, hay que corregirla a mano en
 
 ## Registro de cambios
 
+### 2026-12-19 (139ª iteración) — Lootbox Primera Era 2026 registrada (112 cartas)
+
+- Salió la Lootbox PE 2026 (lanzamiento 18-12-2026). La API de TOR no la tiene (como tampoco tiene la 2025). El wiki solo tiene la página del producto (sin lista de cartas ni páginas por carta). Fuentes usadas:
+  - **Oráculo PE**, galería `LBPE26`: 111 cartas con texto vigente, coste, fuerza, raza, frecuencia, leyenda y edición de origen (`getcarddetails`), e imagen 709×1016 (lámina 000 = Primeras Festividades 2026, sin carta asociada en el Oráculo).
+  - **mylserena.cl** (sitemap, slugs `*-lpe26*`, excluyendo `hlpe26`): el `description` del JSON-LD trae el **código impreso** de cada carta. Confirmado leyendo la esquina inferior de las imágenes del Oráculo: `LBPE26 - NN/25` (25 nuevas 01–25; Buy a Box 27–36; 00 = Primeras Festividades 2026), `AA LBPE26 NN` (Arte Alternativo, 30), `PR LBPE26 NN` (Foil Premium, 25), `SS LBPE26 NN` (Foil Silver, 10), `SC LBPE26 NN` (Secreta, 5), `LG LBPE26 NN` (Legendaria, 5). Los nombres con tilde salen de la tienda (y del catálogo para Lycaón, Manco Cápac, Comerciantes del Río, Xí Yóu Jí).
+  - Blog oficial (26-11-2026) para la estructura de la caja. La numeración interna del Oráculo (centenas por grupo: 1xx SC, 2xx LG, 3xx AA, 4xx PR, 5xx SS) coincide 1 a 1 con los códigos de la tienda.
+- **Equidna Vampiro** (lámina 099 del Oráculo) lleva impreso **PROMO CXC PE 03** (promo CxC, como Ñuke Napu en la Lootbox 2024); se registró en esta edición como Promocional.
+- Edición nueva `lootbox_pe_2026` en `data/editions.json` (tras Abismo). 112 cartas en `custom-cards.json`, `specialId` = código impreso; rareza: SC/SS/00 → Secreta, LG → Legendaria, Buy a Box y CxC → Promocional, el resto la frecuencia del Oráculo (SF → «Sin Frecuencia»); `marco` según la edición de origen del Oráculo. Imágenes alojadas en `data/custom-images/oraculo/lootbox_pe_2026_*.webp` (re-codificadas a calidad 82, ~14 MB en total). Texto: se unieron los saltos de línea que el Oráculo deja a mitad de frase.
+- `js/app.js`: `lootbox_pe_2026` en `LOOTBOX_EDITIONS` y prefijos nuevos en el ranking de rareza (SS/SC tras SECRETA, LG con LEGENDARIA, PR con PREMIUM, AA antes de las numeradas).
+- Oráculo actualizado con `--product LBPE26` y `--product JuegoOrganizado` (entran las 36 cartas nuevas e Invocación Lunar / Cabalgar el Viento) y `oraculo-map.js` regenerado: 111/112 cartas de la Lootbox enlazadas. Arreglo en `scraper/oraculo.js`: con `--product`, `meta.productos` contaba solo los productos de esa corrida.
+- Pendiente: **Nido de Dragón (LBPE26)**, el Oro exclusivo de la Lootbox Ultra Secreta, no está ni en el Oráculo ni en las tiendas todavía; no se registró.
+- Probado con Playwright: la edición aparece en el selector con 112 cartas, todas las imágenes cargan, 0 errores.
+
 ### 2026-12-05 (138ª iteración) — «Mi MyL ID»: guardar el identificador de torneos
 
 - Pedido del dueño: un lugar para registrar su MyL ID de torneos (formato `#CL` + número) y no olvidarlo.
