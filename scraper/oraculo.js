@@ -147,9 +147,10 @@ async function main() {
   const cartas = prev?.cartas || {};
   for (const [cid, d] of Object.entries(detalles)) cartas[cid] = compact(d, keyByVersion);
   const productos = Object.fromEntries(Object.values(galerias).map((g) => [g.key, { nombre: g.titulo, cartas: g.items.length, laminasSinCarta: g.huerfanas.length }]));
+  const todos = { ...(prev?.productos || {}), ...productos }; // con --product se conservan los demás productos
   const out = {
-    meta: { fuente: `${BASE}/Oraculo`, scrapedAt: new Date().toISOString(), cartas: Object.keys(cartas).length, productos: Object.keys(productos).length },
-    productos: { ...(prev?.productos || {}), ...productos },
+    meta: { fuente: `${BASE}/Oraculo`, scrapedAt: new Date().toISOString(), cartas: Object.keys(cartas).length, productos: Object.keys(todos).length },
+    productos: todos,
     cartas,
   };
   fs.writeFileSync(OUT, JSON.stringify(out));

@@ -538,15 +538,20 @@ function editionOrd(c) {
 // cada caja (contenido garantizado: 1 Conmemorativa, 1 Secreta Promo, 3
 // Premium, resto Arte Alternativo/Nuevas por caja, más una Ultra Secreta/
 // Edición Limitada festiva de bonus con ~10% de probabilidad).
-const LOOTBOX_EDITIONS = new Set(["lootbox_pe_2024", "lootbox_pe_2025"]);
+const LOOTBOX_EDITIONS = new Set(["lootbox_pe_2024", "lootbox_pe_2025", "lootbox_pe_2026"]);
 const LOOTBOX_RARITY_KEYWORDS = [
   "EDICION LIMITADA", // bonus ultra secreta festiva, la más escasa
   "SECRETA",          // dorada / exclusiva / promo / plateada
+  "SS LBPE",          // 2026: Secreta Silver (código impreso «SS LBPE26 NN»)
+  "SC LBPE",          // 2026: Secreta («SC LBPE26 NN»)
   "CONMEMORATIVA",
   "LEGENDARIA",
+  "LG LBPE",          // 2026: Legendaria («LG LBPE26 NN»)
   "PREMIUM",
+  "PR LBPE",          // 2026: Foil Premium («PR LBPE26 NN»)
   "PROMOCIONAL",
   "PROMO CXC",
+  "AA LBPE",          // 2026: Arte Alternativo («AA LBPE26 NN»)
   "LBPE",             // cartas numeradas base (arte alternativo / nuevas)
 ];
 function lootboxRarityRank(specialId) {

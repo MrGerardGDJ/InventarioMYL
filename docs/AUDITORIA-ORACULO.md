@@ -1,42 +1,43 @@
 # Auditoría del cruce catálogo ↔ Oráculo PE
 
-Generado: 2026-11-12 · Fuente: https://tomacotgc.ddns.net/Oraculo
+Generado: 2026-12-19 · Fuente: https://tomacotgc.ddns.net/Oraculo
 
-- Cartas del catálogo en Primera Era: **4885**
-- Relacionadas con el Oráculo: **4595 de 4885 (94%)** (A · impresión exacta: 1825, B · por nombre: 2770)
+- Cartas del catálogo en Primera Era: **4999**
+- Relacionadas con el Oráculo: **4698 de 4999 (94%)** (A · impresión exacta: 1680, B · por nombre: 3018)
 - Ambiguas (el nombre corresponde a varias cartas del Oráculo y nada desempata): 2
-- Sin carta equivalente en el Oráculo: 288
+- Sin carta equivalente en el Oráculo: 299
 - Conflictos (señales que se contradicen, no se relacionan): 0
-- Diferencias de datos entre el catálogo y el Oráculo (se relacionan igual; revisar): 263
+- Diferencias de datos entre el catálogo y el Oráculo (se relacionan igual; revisar): 268
 
 ## Cobertura por edición
 
 | Edición | Relacionadas |
 |---|---|
-| leyendas_primera_era_4_0 | 423 de 432 (98%) |
-| leyendas_primera_era_2023 | 305 de 326 (94%) |
-| leyendas_primera_era_2022 | 277 de 300 (92%) |
-| leyendas_primera_era | 252 de 280 (90%) |
+| leyendas_primera_era_4_0 | 422 de 432 (98%) |
+| leyendas_primera_era_2023 | 304 de 326 (93%) |
+| leyendas_primera_era_2022 | 276 de 300 (92%) |
+| leyendas_primera_era | 253 de 280 (90%) |
 | espiritu_del_dragon | 235 de 236 (100%) |
 | coleccion_20_anos_espiritu_del_dragon | 235 de 236 (100%) |
-| el_reto | 143 de 174 (82%) |
+| el_reto | 142 de 174 (82%) |
 | mundo_gotico | 160 de 174 (92%) |
-| coleccion_20_anos_el_reto | 143 de 174 (82%) |
+| coleccion_20_anos_el_reto | 142 de 174 (82%) |
 | coleccion_20_anos_mundo_gotico | 160 de 174 (92%) |
 | cofradia | 152 de 170 (89%) |
 | coleccion_20_anos_cofradia | 152 de 170 (89%) |
-| juego_organizado_pe | 158 de 163 (97%) |
-| ira_del_nahual | 114 de 126 (90%) |
-| ragnarok | 124 de 126 (98%) |
-| coleccion_20_anos_ira_del_nahual | 114 de 126 (90%) |
-| coleccion_20_anos_ragnarok | 124 de 126 (98%) |
+| juego_organizado_pe | 160 de 164 (98%) |
+| ira_del_nahual | 112 de 126 (89%) |
+| ragnarok | 123 de 126 (98%) |
+| coleccion_20_anos_ira_del_nahual | 112 de 126 (89%) |
+| coleccion_20_anos_ragnarok | 123 de 126 (98%) |
 | eXtension_pe | 114 de 120 (95%) |
 | crpe4 | 115 de 117 (98%) |
+| lootbox_pe_2026 | 111 de 112 (99%) |
 | crpe5 | 90 de 91 (99%) |
 | lootbox_pe_2025 | 87 de 90 (97%) |
 | lootbox_pe_2024 | 78 de 85 (92%) |
 | crpe2 | 84 de 84 (100%) |
-| raciales_pe | 69 de 72 (96%) |
+| raciales_pe | 68 de 72 (94%) |
 | toolkit_primera_era_2024 | 37 de 41 (90%) |
 | crpe3 | 40 de 40 (100%) |
 | xinnian | 24 de 37 (65%) |
@@ -64,7 +65,7 @@ Generado: 2026-11-12 · Fuente: https://tomacotgc.ddns.net/Oraculo
 | mundo_medieval_el_reto | 13 de 13 (100%) |
 | toolkit_odin | 12 de 13 (92%) |
 | toolkit_walkirias | 13 de 13 (100%) |
-| coleccionista_pe | 11 de 12 (92%) |
+| coleccionista_pe | 12 de 13 (92%) |
 | promo_20_anos_pe | 9 de 9 (100%) |
 | torneo_aniversario_25_pe | 6 de 6 (100%) |
 | cartas_zombies_pe | 5 de 5 (100%) |
@@ -89,6 +90,8 @@ Generado: 2026-11-12 · Fuente: https://tomacotgc.ddns.net/Oraculo
 - Medusa (cofradia, 61-079): coste 3 → 4, fuerza 1 → 4
 - Ogro (cofradia, 61-036): coste 4 → 3, fuerza 0 → 3
 - Perseo (cofradia, 61-144): coste 4 → 3
+- Sotzna (cofradia, 61-093): coste 3 → 2
+- Strix (cofradia, 61-148): fuerza 2 → 3
 - Ave Fenix (el_reto, 57-059): coste 3 → 2
 - Barbaro (el_reto, 57-086): coste 5 → 3, fuerza 3 → 2
 - Beowulf (el_reto, 57-092): coste 1 → 2, fuerza 1 → 2
@@ -119,6 +122,7 @@ Generado: 2026-11-12 · Fuente: https://tomacotgc.ddns.net/Oraculo
 - Ser Abominable (el_reto, 57-011): coste 4 → 3
 - Sigurd (el_reto, 57-141): coste 2 → 3, fuerza 1 → 3
 - Sir Galahad (el_reto, 57-139): coste 3 → 2
+- Fu (espiritu_del_dragon, 62-112): coste 5 → 4
 - Geisha (espiritu_del_dragon, 62-073): fuerza 1 → 3
 - Gui Xian (espiritu_del_dragon, 62-111): fuerza 0 → 1
 - Hoderi (espiritu_del_dragon, 62-024): fuerza 2 → 3
@@ -141,7 +145,6 @@ Generado: 2026-11-12 · Fuente: https://tomacotgc.ddns.net/Oraculo
 - Revolucion De Los Objetos (ira_del_nahual, 59-018): coste 6 → 5
 - Sacrificio Gladiatorio (ira_del_nahual, 59-022): coste 4 → 2
 - Sotz Na (ira_del_nahual, 59-013): coste 3 → 2
-- Tezcaltlipoca (ira_del_nahual, 59-068): coste 2 → 3
 - Tlaca Tecolotl (ira_del_nahual, 59-091): coste 6 → 4
 - Totem De Perro (ira_del_nahual, 59-031): coste 1 → 2
 - Totem Del Mono (ira_del_nahual, 59-037): coste 2 → 3
@@ -178,6 +181,7 @@ Generado: 2026-11-12 · Fuente: https://tomacotgc.ddns.net/Oraculo
 - Sengen (leyendas_primera_era, 154-205): fuerza 0 → 4
 - Sun Wu Kung (leyendas_primera_era, 154-222): fuerza 0 → 1
 - Susano Wa (leyendas_primera_era, 154-207): fuerza 0 → 6
+- Tezcatlipoca (leyendas_primera_era, 154-172): fuerza 0 → 1
 - Titan Licantropo (leyendas_primera_era, 154-065): fuerza 0 → 12
 - Tlaloques (leyendas_primera_era, 154-098): fuerza 0 → 1
 - Abominacion (leyendas_primera_era_2022, 151-075): fuerza 0 → 2
@@ -223,9 +227,6 @@ Generado: 2026-11-12 · Fuente: https://tomacotgc.ddns.net/Oraculo
 - Martillo Y Estacas (mundo_gotico, 58-040): coste 2 → 1
 - Mesalina (mundo_gotico, 58-089): fuerza 2 → 3
 - Monje De Kri-Ling (mundo_gotico, 58-091): coste 5 → 4, fuerza 1 → 4
-- Rugdraige (mundo_gotico, 58-105): coste 3 → 2
-- Ryurik (mundo_gotico, 58-077): coste 4 → 3, fuerza 1 → 2
-- Selena (mundo_gotico, 58-100): coste 3 → 2
 
 ## Ambiguas (primeras 80)
 
@@ -277,6 +278,7 @@ Generado: 2026-11-12 · Fuente: https://tomacotgc.ddns.net/Oraculo
 - Mithra (el_reto)
 - Narciso (el_reto)
 - Osiris (el_reto)
+- Portal Celestial (el_reto)
 - Quetzalcoatl (el_reto)
 - Shiva (el_reto)
 - Sir Gawain (el_reto)
@@ -293,12 +295,14 @@ Generado: 2026-11-12 · Fuente: https://tomacotgc.ddns.net/Oraculo
 - Amandu (ira_del_nahual)
 - Caceria Del Peyolt (ira_del_nahual)
 - Cipatonal Y Oxmoco (ira_del_nahual)
+- Columnas De Thulan (ira_del_nahual)
 - Guerrero Guila (ira_del_nahual)
 - Ira Del Nahual (ira_del_nahual)
 - Machu Pichu (ira_del_nahual)
 - Macu (ira_del_nahual)
 - Rumiahui (ira_del_nahual)
 - Seor De Sipan (ira_del_nahual)
+- Tezcaltlipoca (ira_del_nahual)
 - Totem Del Guila (ira_del_nahual)
 - Uxmal (ira_del_nahual)
 - Zampoa (ira_del_nahual)
@@ -326,7 +330,6 @@ Generado: 2026-11-12 · Fuente: https://tomacotgc.ddns.net/Oraculo
 - Rappagan-Mekkabk (leyendas_primera_era)
 - Saimin No Jutsu (leyendas_primera_era)
 - Salome Foil (leyendas_primera_era)
-- Tezcatlipoca (leyendas_primera_era)
 - Totem De Guanaco Foil (leyendas_primera_era)
 - Triton (leyendas_primera_era)
 - Zusano (leyendas_primera_era)
@@ -348,9 +351,7 @@ Generado: 2026-11-12 · Fuente: https://tomacotgc.ddns.net/Oraculo
 - Muspellsheim (leyendas_primera_era_2022)
 - Pastor (leyendas_primera_era_2022)
 - Rumiahui (leyendas_primera_era_2022)
+- Tezcaltlipoca (leyendas_primera_era_2022)
 - Totem De La Desesperanza (leyendas_primera_era_2022)
 - Totem De Salamandra (leyendas_primera_era_2022)
 - Totem Del Guila (leyendas_primera_era_2022)
-- Triton (leyendas_primera_era_2022)
-- Wong Fei Hung (leyendas_primera_era_2022)
-- Araa Troll (leyendas_primera_era_2023)
