@@ -378,6 +378,14 @@ alguna carta de `leyendas_primera_era_4_0`, hay que corregirla a mano en
 
 ## Registro de cambios
 
+### 2026-12-20 (144ª iteración) — Colecciones: acordeón por edición, filtro de ediciones y exportación PDF configurable
+
+- Pedido del dueño: en una colección con varias ediciones, cada edición en un **acordeón**; y poder filtrar/exportar por estado (todas, las que tengo, las que faltan) y por **una o varias ediciones**.
+- `renderCollectionGrid`: con 2+ ediciones, cada edición va en un `<details class="col-acc">` con su nombre, avance (tengo/total y %) y barra; dentro, «Promocionales / especiales» y «Listado de cartas». El estado abierto/cerrado se recuerda por colección y edición (`settings.colAccOpen`; por defecto abierta solo la primera); con búsqueda activa se abren todos.
+- Filtro de ediciones (fila de botones «Ediciones: Todas · …», selección múltiple, `state.colEdSel` por colección, solo de sesión) que se combina con «Mostrar» (todas/faltan/tengo) y el buscador.
+- «Exportar PDF» abre una ventana: radio Todas / Solo las que tengo / Solo las que me faltan, casillas por edición (con «todas · ninguna» y el avance de cada una), conteo en vivo de cartas a exportar; parte con lo que se ve en pantalla. `exportCollectionAsPDF(col, modo, ediciones)` y `colFilteredCards()`; si se exporta un subconjunto de ediciones, el título y el nombre del archivo lo indican.
+- Probado con Playwright en escritorio y celular (iPhone 13): acordeones, filtro, conteos (p. ej. 2 cartas «que tengo» de 2025+2026) y descarga real del PDF, 0 errores.
+
 ### 2026-12-20 (143ª iteración) — Lootbox 2026: Nido de Dragón es la LBPE26 - 26/25
 
 - El dueño confirmó que la 26 de la serie base es **Nido de Dragón** (el Oro festivo exclusivo de la Lootbox Ultra Secreta, con arte alternativo). Registrada como `LBPE26 - 26/25`, Oro, rareza Secreta, marco El Reto, texto del Oráculo (carta 1448, la misma que el Nido de Dragón de J.O. LJO-59) y enlazada en `oraculo-map.json`. **Sin imagen**: esta versión aún no está en el Oráculo, Mylserena ni el wiki. La Lootbox 2026 queda en 113 cartas (listado 00–36 completo).
