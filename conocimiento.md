@@ -378,6 +378,10 @@ alguna carta de `leyendas_primera_era_4_0`, hay que corregirla a mano en
 
 ## Registro de cambios
 
+### 2026-12-20 (143ª iteración) — Lootbox 2026: Nido de Dragón es la LBPE26 - 26/25
+
+- El dueño confirmó que la 26 de la serie base es **Nido de Dragón** (el Oro festivo exclusivo de la Lootbox Ultra Secreta, con arte alternativo). Registrada como `LBPE26 - 26/25`, Oro, rareza Secreta, marco El Reto, texto del Oráculo (carta 1448, la misma que el Nido de Dragón de J.O. LJO-59) y enlazada en `oraculo-map.json`. **Sin imagen**: esta versión aún no está en el Oráculo, Mylserena ni el wiki. La Lootbox 2026 queda en 113 cartas (listado 00–36 completo).
+
 ### 2026-12-20 (142ª iteración) — Lootbox: toda la serie LBPE al listado de la edición
 
 - Pedido del dueño: las LBPE26 de la 00 a la 36 (incluida la 00 Ultra Secreta y las Buy a Box 27–36, que tienen rareza Secreta/Promocional) van en el **listado normal** de la caja, ordenadas de la 00 a la 36. `isLootboxBase` ahora toma cualquier `LBPEyy - NN/TT` sin mirar la rareza (aplica igual a 2024 y 2025: la 00 y la 22 de cada año pasan al listado). Resultado: 2026 = 76 promocionales/especiales + 36 del listado (00–25, 27–36); 2025 = 67 + 23.
