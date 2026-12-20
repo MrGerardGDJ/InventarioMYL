@@ -378,6 +378,10 @@ alguna carta de `leyendas_primera_era_4_0`, hay que corregirla a mano en
 
 ## Registro de cambios
 
+### 2026-12-20 (141ª iteración) — Se quita «Ratatosk LBPE26 - 26/25»
+
+- El dueño mandó la foto de la carta: su código impreso es **AA LBPE26 19** (Arte Alternativo, ilustradora Kissa), idéntica a la que ya estaba registrada desde el Oráculo. No existe evidencia de una Ratatosk «LBPE26 - 26/25»: se eliminó el registro provisional sin imagen (`lootbox_pe_2026__custom__lbpe26_26_25_ratatosk`). El número 26 de la serie base sigue sin carta conocida (el Oráculo y las tiendas saltan de la 25 a la 27). La Lootbox 2026 queda en 112 cartas.
+
 ### 2026-12-20 (140ª iteración) — Lootbox 2026: Ratatosk 26, SS/SC sin «Secreta» y separación base/promocionales en el álbum
 
 - **Ratatosk, LBPE26 - 26/25** (reprint nuevo, según el dueño): no aparece aún en ninguna fuente (Oráculo sin lámina 026, ni Mylserena, Mesa Redonda ni el wiki). Registrada con el código indicado por el dueño y los datos de juego de Ratatosk (iguales a su versión AA LBPE26 19, texto del Oráculo), rareza Real, **sin imagen** hasta que se publique.
