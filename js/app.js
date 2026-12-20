@@ -2248,8 +2248,14 @@ function renderCollectionGrid(col) {
   const query = normText($("#search").value.trim());
   if (query) cards = cards.filter((c) => c.searchText.includes(query));
 
-  const specials = cards.filter((c) => c.specialId);
-  const normals = cards.filter((c) => !c.specialId);
+  // En las Lootbox todo trae código impreso (specialId), pero las cartas de la
+  // serie base «LBPEyy - NN/TT» de frecuencia normal son el listado de la caja:
+  // van con las normales y quedan separadas de las promocionales/especiales
+  // (Secretas, Legendarias, Premium, Arte Alternativo, Buy a Box, CxC…).
+  const isLootboxBase = (c) => LOOTBOX_EDITIONS.has(c.edition) && /^LBPE\d+\s*-\s*0*[1-9]\d*\s*\//.test(c.specialId || "")
+    && !["Promocional", "Secreta", "Legendaria"].includes(c.rarity);
+  const specials = cards.filter((c) => c.specialId && !isLootboxBase(c));
+  const normals = cards.filter((c) => !c.specialId || isLootboxBase(c));
   wrap.innerHTML = "";
   // Se va llenando en el mismo orden en que se arman las secciones abajo, así
   // el modal navega anterior/siguiente siguiendo el orden visual real (todas
