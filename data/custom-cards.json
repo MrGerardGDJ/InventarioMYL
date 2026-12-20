@@ -60933,25 +60933,6 @@
    "marco": "Espíritu de Dragón"
   },
   {
-   "id": "lootbox_pe_2026__custom__lbpe26_26_25_ratatosk",
-   "name": "Ratatosk",
-   "edition": "lootbox_pe_2026",
-   "editionName": "Lootbox Primera Era 2026",
-   "format": "PE",
-   "edid": "",
-   "type": "Aliado",
-   "race": "Abominación",
-   "rarity": "Real",
-   "cost": 3,
-   "strength": 3,
-   "ability": "Si controlas igual o menor cantidad de Oros que tu oponente, jugar este Aliado te cuesta 1 Oro menos. Cuando entre o salga del juego, los Aliados que controles ganan 1 a la Fuerza permanentemente.",
-   "flavour": "La Chismosa dientes rápidos lleva los mensajes del dragón Nidhogg, que roe la raíz del árbol, al águila Hraesvelg en la cima del Yggdrasil, cuando discuten.",
-   "image": "",
-   "custom": true,
-   "specialId": "LBPE26 - 26/25",
-   "marco": "Ragnarok"
-  },
-  {
    "id": "lootbox_pe_2026__custom__lbpe26_27_25_pisky_de_dartmoor",
    "name": "Pisky de Dartmoor",
    "edition": "lootbox_pe_2026",
