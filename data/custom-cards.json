@@ -60933,6 +60933,25 @@
    "marco": "Espíritu de Dragón"
   },
   {
+   "id": "lootbox_pe_2026__custom__lbpe26_26_25_nido_de_dragon",
+   "name": "Nido de Dragón",
+   "edition": "lootbox_pe_2026",
+   "editionName": "Lootbox Primera Era 2026",
+   "format": "PE",
+   "edid": "",
+   "type": "Oro",
+   "race": "—",
+   "rarity": "Secreta",
+   "cost": null,
+   "strength": null,
+   "ability": "Cuando entra en juego, puedes desterrar un Aliado de tu Cementerio para mirar las 2 primeras cartas de tu Mazo Castillo, pon una en tu Mano y la otra en tu Cementerio.",
+   "flavour": "",
+   "image": "",
+   "custom": true,
+   "specialId": "LBPE26 - 26/25",
+   "marco": "El Reto"
+  },
+  {
    "id": "lootbox_pe_2026__custom__lbpe26_27_25_pisky_de_dartmoor",
    "name": "Pisky de Dartmoor",
    "edition": "lootbox_pe_2026",
