@@ -378,6 +378,12 @@ alguna carta de `leyendas_primera_era_4_0`, hay que corregirla a mano en
 
 ## Registro de cambios
 
+### 2026-12-20 (140ª iteración) — Lootbox 2026: Ratatosk 26, SS/SC sin «Secreta» y separación base/promocionales en el álbum
+
+- **Ratatosk, LBPE26 - 26/25** (reprint nuevo, según el dueño): no aparece aún en ninguna fuente (Oráculo sin lámina 026, ni Mylserena, Mesa Redonda ni el wiki). Registrada con el código indicado por el dueño y los datos de juego de Ratatosk (iguales a su versión AA LBPE26 19, texto del Oráculo), rareza Real, **sin imagen** hasta que se publique.
+- **SS y SC** (Foil Silver y Secretas): pedido del dueño, se conservan los códigos impresos pero ya no llevan rareza «Secreta»: pasan a **Promocional** (marco morado de promocional), para que se lean como cartas promocionales/especiales.
+- **Álbum (`renderCollectionGrid`)**: en las ediciones Lootbox todas las cartas traen código impreso, así que antes caían todas en «promocionales / especiales». Ahora la serie base `LBPEyy - NN/TT` (NN ≥ 1) de frecuencia normal (no Promocional/Secreta/Legendaria) va al **listado de cartas de la edición**, separada de las promocionales/especiales (Secretas, Legendarias, Premium, Arte Alternativo, Buy a Box, CxC, la 00 Ultra Secreta). Aplica a 2024, 2025 y 2026: 2026 = 87 especiales + 26 del listado; 2025 = 69 + 21.
+
 ### 2026-12-19 (139ª iteración) — Lootbox Primera Era 2026 registrada (112 cartas)
 
 - Salió la Lootbox PE 2026 (lanzamiento 18-12-2026). La API de TOR no la tiene (como tampoco tiene la 2025). El wiki solo tiene la página del producto (sin lista de cartas ni páginas por carta). Fuentes usadas:
