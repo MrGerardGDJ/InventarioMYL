@@ -1258,3 +1258,20 @@ main { padding: 0; }
 .profile-prefix { display: flex; align-items: center; padding: 0 10px; border: 1px solid var(--border); border-right: 0; border-radius: 8px 0 0 8px; font-weight: 600; opacity: 0.85; }
 .profile-input input { border-radius: 0 8px 8px 0; flex: 1; min-width: 0; }
 .profile-error { color: var(--danger); margin: 6px 0 0; font-size: 13px; }
+
+/* ===== Colecciones: acordeón por edición, filtro de ediciones y exportación ===== */
+.col-ed-filter { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 12px; }
+.col-acc { border: 1px solid var(--border); border-radius: 12px; margin: 0 0 10px; background: var(--bg-2, rgba(255,255,255,0.02)); }
+.col-acc > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 14px; font-weight: 600; }
+.col-acc > summary::-webkit-details-marker { display: none; }
+.col-acc-caret { transition: transform .15s ease; }
+.col-acc[open] > summary .col-acc-caret { transform: rotate(90deg); }
+.col-acc-name { flex: 1 1 auto; min-width: 0; }
+.col-acc-meta { font-weight: 400; color: var(--muted); font-size: 13px; }
+.col-acc-bar { width: 120px; flex: 0 0 auto; }
+.col-acc-body { padding: 0 12px 12px; }
+.col-acc-body .col-section-title:first-child { margin-top: 4px; }
+.colexp-box { max-width: 460px; }
+.colexp-opts { display: flex; flex-direction: column; gap: 8px; margin: 6px 0 10px; }
+.colexp-opts label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+@media (max-width: 760px) { .col-acc-bar { width: 100%; } }

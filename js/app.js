@@ -37,6 +37,7 @@ const state = {
   pageSize: 60,     // cartas por página en la grilla del Catálogo
   view: "coleccion",
   colFilter: "all", // filtro de la vista Colecciones: all | missing | owned
+  colEdSel: {},     // colId → ediciones seleccionadas en el filtro de la colección (vacío = todas)
   prices: {},       // data/prices.json → { cardId: { mylserena, mesaredonda } }, cobertura parcial
   banlist: null,    // data/banlist.json → { meta, entries: [{edition, editionName, name, status, maxCopies}] }
   selectedCardId: null, // Catálogo: carta elegida para la ficha fija (memoria, no persiste)
@@ -2166,6 +2167,7 @@ function renderCollectionDetail() {
       <span class="ep-bar"><span class="ep-fill" id="col-fill" style="width:${s.pct}%"></span></span>
       <span class="muted" id="col-progress-text">${s.owned}/${s.total} cartas (${s.pct}%)</span>
     </div>
+    ${col.editions.length > 1 ? `<div class="col-ed-filter" id="col-ed-filter"></div>` : ""}
     <div id="collection-grid"></div>
     <div id="col-empty" class="empty hidden">No hay cartas con este filtro.</div>`;
 
@@ -2176,9 +2178,98 @@ function renderCollectionDetail() {
   const filterSel = $("#col-filter");
   filterSel.value = state.colFilter || "all";
   filterSel.onchange = (e) => { state.colFilter = e.target.value; renderCollectionGrid(col); };
-  $("#col-export-pdf").onclick = () => exportCollectionAsPDF(col);
+  $("#col-export-pdf").onclick = () => openColExportModal(col);
   $("#col-edit-editions").onclick = () => openCollectionModal(col);
+  renderColEditionFilter(col);
   renderCollectionGrid(col);
+}
+
+// Ediciones seleccionadas en el filtro de una colección con varias ediciones
+// (por defecto, todas). Solo vive en la sesión: es un filtro de vista.
+function colSelectedEditions(col) {
+  const sel = (state.colEdSel[col.id] || []).filter((e) => col.editions.includes(e));
+  return sel.length ? sel : col.editions.slice();
+}
+function renderColEditionFilter(col) {
+  const box = $("#col-ed-filter");
+  if (!box) return;
+  const sel = new Set(colSelectedEditions(col));
+  const all = sel.size === col.editions.length;
+  box.innerHTML = `<span class="muted">Ediciones:</span>
+    <button class="pill${all ? " active" : ""}" data-ed-all>Todas</button>` +
+    col.editions.map((slug) => `<button class="pill${!all && sel.has(slug) ? " active" : ""}" data-ed="${escapeAttr(slug)}">${escapeHtml(state.editionName[slug] || slug)}</button>`).join("");
+  box.querySelector("[data-ed-all]").onclick = () => { state.colEdSel[col.id] = []; renderColEditionFilter(col); renderCollectionGrid(col); };
+  box.querySelectorAll("[data-ed]").forEach((b) => b.onclick = () => {
+    const slug = b.dataset.ed;
+    const cur = all ? new Set() : new Set(sel);
+    cur.has(slug) ? cur.delete(slug) : cur.add(slug);
+    state.colEdSel[col.id] = [...cur];
+    renderColEditionFilter(col);
+    renderCollectionGrid(col);
+  });
+}
+
+// Ventana de exportación a PDF: qué cartas (todas / las que tengo / las que
+// faltan) y de qué ediciones de la colección (una o varias). Parte con lo que
+// se está viendo en pantalla.
+function openColExportModal(col) {
+  let m = $("#col-export-modal");
+  if (!m) {
+    m = document.createElement("div");
+    m.id = "col-export-modal";
+    m.className = "modal hidden";
+    m.innerHTML = `<div class="modal-backdrop" data-close-colexp></div><div class="modal-box colexp-box" id="colexp-box"></div>`;
+    document.body.appendChild(m);
+  }
+  const sel = new Set(colSelectedEditions(col));
+  const mode = state.colFilter || "all";
+  const stat = (slug) => {
+    const cs = collectionCards(col).filter((c) => c.edition === slug);
+    return `${cs.filter((c) => store.getQty(c.id) > 0).length}/${cs.length}`;
+  };
+  $("#colexp-box").innerHTML = `
+    <button class="modal-close" data-close-colexp>×</button>
+    <h2 style="margin-bottom:4px"><i class="ph ph-file-pdf"></i> Exportar PDF</h2>
+    <p class="muted">${escapeHtml(col.name)}</p>
+    <h3 class="sync-h3">Cartas</h3>
+    <div class="colexp-opts">
+      <label><input type="radio" name="colexp-mode" value="all" ${mode === "all" ? "checked" : ""}> Todas las cartas</label>
+      <label><input type="radio" name="colexp-mode" value="owned" ${mode === "owned" ? "checked" : ""}> Solo las que tengo</label>
+      <label><input type="radio" name="colexp-mode" value="missing" ${mode === "missing" ? "checked" : ""}> Solo las que me faltan</label>
+    </div>
+    ${col.editions.length > 1 ? `
+    <h3 class="sync-h3">Ediciones <span class="muted" style="font-weight:400">· <a href="#" id="colexp-all">todas</a> · <a href="#" id="colexp-none">ninguna</a></span></h3>
+    <div class="colexp-opts colexp-eds">
+      ${col.editions.map((slug) => `<label><input type="checkbox" value="${escapeAttr(slug)}" ${sel.has(slug) ? "checked" : ""}> ${escapeHtml(state.editionName[slug] || slug)} <span class="muted">(${stat(slug)})</span></label>`).join("")}
+    </div>` : ""}
+    <p class="muted" id="colexp-count"></p>
+    <div class="sync-row"><button class="btn primary" id="colexp-go"><i class="ph ph-file-pdf"></i> Generar PDF</button></div>`;
+  const read = () => {
+    const md = (m.querySelector('input[name="colexp-mode"]:checked') || {}).value || "all";
+    const eds = col.editions.length > 1 ? [...m.querySelectorAll(".colexp-eds input:checked")].map((i) => i.value) : col.editions.slice();
+    return { md, eds };
+  };
+  const update = () => {
+    const { md, eds } = read();
+    const n = colFilteredCards(col, md, eds).length;
+    $("#colexp-count").textContent = eds.length ? `${n} carta${n === 1 ? "" : "s"} para exportar` : "Elige al menos una edición";
+    $("#colexp-go").disabled = !eds.length || !n;
+  };
+  m.querySelectorAll("input").forEach((i) => i.addEventListener("change", update));
+  const setAll = (v) => (e) => { e.preventDefault(); m.querySelectorAll(".colexp-eds input").forEach((i) => { i.checked = v; }); update(); };
+  if ($("#colexp-all")) { $("#colexp-all").onclick = setAll(true); $("#colexp-none").onclick = setAll(false); }
+  m.querySelectorAll("[data-close-colexp]").forEach((el) => el.onclick = () => m.classList.add("hidden"));
+  $("#colexp-go").onclick = () => { const { md, eds } = read(); m.classList.add("hidden"); exportCollectionAsPDF(col, md, eds); };
+  update();
+  m.classList.remove("hidden");
+}
+// Cartas de la colección según estado (all | owned | missing) y ediciones elegidas.
+function colFilteredCards(col, mode, eds) {
+  const set = new Set(eds && eds.length ? eds : col.editions);
+  let cards = collectionCards(col).filter((c) => set.has(c.edition));
+  if (mode === "missing") cards = cards.filter((c) => store.getQty(c.id) === 0);
+  else if (mode === "owned") cards = cards.filter((c) => store.getQty(c.id) > 0);
+  return cards;
 }
 
 // Genera el PDF de una colección: grilla de miniaturas seccionada por
@@ -2192,12 +2283,13 @@ function renderCollectionDetail() {
 // (ver exportCollectionPDF) porque varios dueños de colecciones físicas
 // leían el blanco y negro al revés. Descarga cientos de imágenes en
 // algunas ediciones, así que muestra progreso — puede tardar.
-function exportCollectionAsPDF(col) {
-  let cards = collectionCards(col);
-  const filterMode = state.colFilter || "all";
-  if (filterMode === "missing") cards = cards.filter((c) => store.getQty(c.id) === 0);
-  else if (filterMode === "owned") cards = cards.filter((c) => store.getQty(c.id) > 0);
+function exportCollectionAsPDF(col, filterMode = state.colFilter || "all", eds = colSelectedEditions(col)) {
+  let cards = colFilteredCards(col, filterMode, eds);
   if (!cards.length) { showToast("No hay cartas con este filtro para exportar"); return; }
+  // Si se exporta solo parte de las ediciones, el título del PDF lo dice
+  if (eds.length && eds.length < col.editions.length) {
+    col = { ...col, name: `${col.name} — ${joinEditionNames(eds.map((e) => state.editionName[e] || e))}` };
+  }
   cards = [...cards].sort((a, b) =>
     editionOrd(a) - editionOrd(b) ||
     rarityRank(a) - rarityRank(b) ||
@@ -2240,10 +2332,8 @@ const SERIES_JO = [
 function renderCollectionGrid(col) {
   const wrap = $("#collection-grid");
   if (!wrap) return;
-  let cards = collectionCards(col);
   const f = state.colFilter || "all";
-  if (f === "missing") cards = cards.filter((c) => store.getQty(c.id) === 0);
-  else if (f === "owned") cards = cards.filter((c) => store.getQty(c.id) > 0);
+  let cards = colFilteredCards(col, f, colSelectedEditions(col));
   // El buscador global de la barra superior también filtra dentro de la colección
   const query = normText($("#search").value.trim());
   if (query) cards = cards.filter((c) => c.searchText.includes(query));
@@ -2260,18 +2350,19 @@ function renderCollectionGrid(col) {
   // el modal navega anterior/siguiente siguiendo el orden visual real (todas
   // las secciones ya están armadas para cuando el usuario alcanza a hacer clic).
   const navList = [];
+  let target = wrap; // contenedor actual: la grilla o el acordeón de una edición
   const addSection = (title, list) => {
     if (!list.length) return;
     if (title) {
       const h = document.createElement("h3");
       h.className = "col-section-title";
       h.textContent = title;
-      wrap.appendChild(h);
+      target.appendChild(h);
     }
     const g = document.createElement("div");
     g.className = "cards-grid collection-grid";
     for (const c of list) { navList.push(c); g.appendChild(cardEl(c, navList)); }
-    wrap.appendChild(g);
+    target.appendChild(g);
   };
   // Promocionales con `serie` (Juego Organizado): una sección por serie
   // (familia de código impreso, ver SERIES_JO). Dentro de cada sección se
@@ -2296,12 +2387,39 @@ function renderCollectionGrid(col) {
     // especiales como para numeradas, si no, con varias ediciones cuyas
     // cartas son 100% especiales (p. ej. Lootbox 2024 + 2025) quedarían todas
     // mezcladas en una sola sección y no se distinguiría "el tipo de Lootbox".
+    // Cada edición va en su propio acordeón (<details>), con su avance; el
+    // estado abierto/cerrado se recuerda por colección y edición.
+    const openMap = store.getSetting("colAccOpen") || {};
+    const openSet = new Set(openMap[col.id] || [col.editions[0]]);
     for (const slug of col.editions) {
       const edSpecials = specials.filter((c) => c.edition === slug);
       const edNormals = normals.filter((c) => c.edition === slug);
+      if (!edSpecials.length && !edNormals.length) continue;
       const edName = state.editionName[slug] || slug;
-      addSpecialSections(`${edName} — promocionales / especiales`, edSpecials);
-      addSection(`${edName} (${edNormals.length})`, edNormals);
+      const all = collectionCards(col).filter((c) => c.edition === slug);
+      const own = all.filter((c) => store.getQty(c.id) > 0).length;
+      const pct = all.length ? Math.round((own / all.length) * 100) : 0;
+      const det = document.createElement("details");
+      det.className = "col-acc";
+      det.open = openSet.has(slug) || !!query; // con búsqueda activa se abre todo
+      det.innerHTML = `<summary><i class="ph ph-caret-right col-acc-caret"></i><span class="col-acc-name">${escapeHtml(edName)}</span>
+        <span class="col-acc-meta">${f === "all" ? "" : `${edSpecials.length + edNormals.length} con el filtro · `}${own}/${all.length} (${pct}%)</span>
+        <span class="ep-bar col-acc-bar"><span class="ep-fill" style="width:${pct}%"></span></span></summary>`;
+      const body = document.createElement("div");
+      body.className = "col-acc-body";
+      det.appendChild(body);
+      det.addEventListener("toggle", () => {
+        const m = store.getSetting("colAccOpen") || {};
+        const set = new Set(m[col.id] || [col.editions[0]]);
+        det.open ? set.add(slug) : set.delete(slug);
+        m[col.id] = [...set];
+        store.setSetting("colAccOpen", m);
+      });
+      wrap.appendChild(det);
+      target = body;
+      addSpecialSections("Promocionales / especiales", edSpecials);
+      addSection(`Listado de cartas (${edNormals.length})`, edNormals);
+      target = wrap;
     }
   } else if (specials.length) {
     addSpecialSections("", specials, "Cartas promocionales / especiales");
