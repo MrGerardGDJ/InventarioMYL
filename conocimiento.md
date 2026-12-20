@@ -378,6 +378,10 @@ alguna carta de `leyendas_primera_era_4_0`, hay que corregirla a mano en
 
 ## Registro de cambios
 
+### 2026-12-20 (142ª iteración) — Lootbox: toda la serie LBPE al listado de la edición
+
+- Pedido del dueño: las LBPE26 de la 00 a la 36 (incluida la 00 Ultra Secreta y las Buy a Box 27–36, que tienen rareza Secreta/Promocional) van en el **listado normal** de la caja, ordenadas de la 00 a la 36. `isLootboxBase` ahora toma cualquier `LBPEyy - NN/TT` sin mirar la rareza (aplica igual a 2024 y 2025: la 00 y la 22 de cada año pasan al listado). Resultado: 2026 = 76 promocionales/especiales + 36 del listado (00–25, 27–36); 2025 = 67 + 23.
+
 ### 2026-12-20 (141ª iteración) — Se quita «Ratatosk LBPE26 - 26/25»
 
 - El dueño mandó la foto de la carta: su código impreso es **AA LBPE26 19** (Arte Alternativo, ilustradora Kissa), idéntica a la que ya estaba registrada desde el Oráculo. No existe evidencia de una Ratatosk «LBPE26 - 26/25»: se eliminó el registro provisional sin imagen (`lootbox_pe_2026__custom__lbpe26_26_25_ratatosk`). El número 26 de la serie base sigue sin carta conocida (el Oráculo y las tiendas saltan de la 25 a la 27). La Lootbox 2026 queda en 112 cartas.
