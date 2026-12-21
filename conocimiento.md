@@ -378,6 +378,10 @@ alguna carta de `leyendas_primera_era_4_0`, hay que corregirla a mano en
 
 ## Registro de cambios
 
+### 2026-12-21 (145ª iteración) — Nido de Dragón LBPE26 - 26/25: imagen y leyenda desde la carta del dueño
+
+- El dueño envió la foto de su carta (foil, ilustrador Franxo, código «LBPE26 - 26/25»). Imagen alojada en `data/custom-images/scans/lootbox_pe_2026_lbpe26_26_25_nido_de_dragon.webp` (709 px de ancho, foto recortada: reemplazar por la digital cuando se publique) y leyenda transcrita de la carta: «Entre cenizas, regalos y risas, traviesos goblins navideños juegan con tiernos bebés dragón antes de la celebración. ¿Qué regalo recibirán?». La habilidad impresa coincide con la del Oráculo ya registrada.
+
 ### 2026-12-20 (144ª iteración) — Colecciones: acordeón por edición, filtro de ediciones y exportación PDF configurable
 
 - Pedido del dueño: en una colección con varias ediciones, cada edición en un **acordeón**; y poder filtrar/exportar por estado (todas, las que tengo, las que faltan) y por **una o varias ediciones**.

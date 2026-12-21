@@ -60945,8 +60945,8 @@
    "cost": null,
    "strength": null,
    "ability": "Cuando entra en juego, puedes desterrar un Aliado de tu Cementerio para mirar las 2 primeras cartas de tu Mazo Castillo, pon una en tu Mano y la otra en tu Cementerio.",
-   "flavour": "",
-   "image": "",
+   "flavour": "Entre cenizas, regalos y risas, traviesos goblins navideños juegan con tiernos bebés dragón antes de la celebración. ¿Qué regalo recibirán?",
+   "image": "./data/custom-images/scans/lootbox_pe_2026_lbpe26_26_25_nido_de_dragon.webp",
    "custom": true,
    "specialId": "LBPE26 - 26/25",
    "marco": "El Reto"
