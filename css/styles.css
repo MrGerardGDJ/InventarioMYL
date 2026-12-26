@@ -1275,3 +1275,32 @@ main { padding: 0; }
 .colexp-opts { display: flex; flex-direction: column; gap: 8px; margin: 6px 0 10px; }
 .colexp-opts label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 @media (max-width: 760px) { .col-acc-bar { width: 100%; } }
+
+/* ===== Tarjetas angostas (celular): que el número de copias siempre se vea =====
+   Con 3 columnas a ~390 px, −, número, + y el botón de mazo no cabían y el
+   input del número quedaba en 0 px. Botones más chicos, menos separación y
+   un ancho mínimo para el número; dentro del Álbum el botón de mazo se oculta
+   (ahí se marca lo que se tiene; para mazos está el Catálogo). */
+@media (max-width: 760px) {
+  .cards-grid .card-body { padding: 6px 5px 7px; }
+  .cards-grid .qty-row { gap: 2px; }
+  .cards-grid .qty-btn { width: 22px; height: 24px; font-size: 14px; flex: none; }
+  .cards-grid .qty-num-input { min-width: 18px; font-size: 13px; }
+  .cards-grid .deck-add { padding: 3px 4px; flex: none; }
+  .cards-grid .deck-add .ph-plus { display: none; }
+  .collection-grid .deck-add { display: none; }
+  .col-acc-body { padding: 0 6px 8px; }
+  .col-acc > summary { padding: 10px; }
+}
+
+/* Cartas con código especial (Lootbox, promos): la burbuja de copias va en la
+   fila de abajo del código para no taparlo (antes compartían fila y en
+   tarjetas angostas se encimaban: «SS LBPE26 0 12»). */
+.badge-num.special { max-width: calc(100% - 14px); }
+.badge-num.special ~ .badge-qty { top: 34px; }
+.badge-str ~ .badge-num.special ~ .badge-qty, .badge-cost ~ .badge-num.special ~ .badge-qty { top: 60px; }
+@media (max-width: 760px) {
+  .cards-grid .badge-num.special { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 8.5px; padding: 2px 4px; }
+  .cards-grid .badge-num.special ~ .badge-qty { top: 30px; }
+  .cards-grid .badge-str ~ .badge-num.special ~ .badge-qty, .cards-grid .badge-cost ~ .badge-num.special ~ .badge-qty { top: 54px; }
+}
