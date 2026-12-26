@@ -378,6 +378,12 @@ alguna carta de `leyendas_primera_era_4_0`, hay que corregirla a mano en
 
 ## Registro de cambios
 
+### 2026-12-26 (146ª iteración) — Celular: número de copias visible en tarjetas angostas y burbuja que no tapa el código
+
+- El dueño mandó captura del Álbum en el celular: entre − y + no se veía el número (la fila −/número/+/mazo no cabía en tarjetas de ~100 px a 3 columnas y el input quedaba en 0 px). En pantallas ≤760 px: botones de 22 px, menos separación y padding, ancho mínimo de 18 px para el número; el botón «añadir a mazo» pierde el «+» y en la grilla del Álbum (`.collection-grid`) se oculta (ahí se marca lo que se tiene; los mazos se arman desde el Catálogo). Acordeones con menos relleno en celular.
+- La burbuja de copias compartía fila con el código especial y lo tapaba («SS LBPE26 0 12»): en cartas con código especial pasa a la fila de abajo (34/60 px; 30/54 px en celular), y en celular el código va en una sola línea con elipsis.
+- Medido con Playwright: ancho mínimo del número en el Álbum 48 px (iPhone 13), 25 px (iPhone SE), 30 px (escritorio); en el Catálogo 29/18/25 px.
+
 ### 2026-12-21 (145ª iteración) — Nido de Dragón LBPE26 - 26/25: imagen y leyenda desde la carta del dueño
 
 - El dueño envió la foto de su carta (foil, ilustrador Franxo, código «LBPE26 - 26/25»). Imagen alojada en `data/custom-images/scans/lootbox_pe_2026_lbpe26_26_25_nido_de_dragon.webp` (709 px de ancho, foto recortada: reemplazar por la digital cuando se publique) y leyenda transcrita de la carta: «Entre cenizas, regalos y risas, traviesos goblins navideños juegan con tiernos bebés dragón antes de la celebración. ¿Qué regalo recibirán?». La habilidad impresa coincide con la del Oráculo ya registrada.
