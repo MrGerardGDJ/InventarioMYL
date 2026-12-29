@@ -378,6 +378,11 @@ alguna carta de `leyendas_primera_era_4_0`, hay que corregirla a mano en
 
 ## Registro de cambios
 
+### 2026-12-29 (147ª iteración) — Mesalina (Leyendas PE 2.0 #113): imagen equivocada de la API
+
+- El dueño mandó foto de su carta: Mesalina de Leyendas 2.0 es la reimpresión de **La Cofradía «82 - 170 / Primera Edición»** (Vampiro 3/3, ilustrador Gabriel Rodríguez). TOR le sirve `151/113.png`, que es la imagen de **Cabracán**. Se corrigió en `data/cards.json` y, para que sobreviva al scraper semanal, en `IMAGE_CORRECTIONS` de `scraper/corrections.js` (`"151-113"` → `api.myl.cl/static/cards/61/082.png`, la imagen digital de cofradía #082, idéntica a la carta de la foto). La habilidad vacía de TOR se completa desde el Oráculo (carta 107).
+- Visto de paso, sin corregir: el texto que TOR tiene para la Mesalina de La Cofradía (`61-082`, «Por cada Aliado que entre en juego…») no coincide con la carta impresa («Sólo una vez en tu turno paga 2 de oro y descarta una carta de la mano de tu oponente al azar.»).
+
 ### 2026-12-26 (146ª iteración) — Celular: número de copias visible en tarjetas angostas y burbuja que no tapa el código
 
 - El dueño mandó captura del Álbum en el celular: entre − y + no se veía el número (la fila −/número/+/mazo no cabía en tarjetas de ~100 px a 3 columnas y el input quedaba en 0 px). En pantallas ≤760 px: botones de 22 px, menos separación y padding, ancho mínimo de 18 px para el número; el botón «añadir a mazo» pierde el «+» y en la grilla del Álbum (`.collection-grid`) se oculta (ahí se marca lo que se tiene; los mazos se arman desde el Catálogo). Acordeones con menos relleno en celular.
