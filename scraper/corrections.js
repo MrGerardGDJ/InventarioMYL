@@ -580,6 +580,11 @@ export const IMAGE_CORRECTIONS = {
   // a esta carta la imagen de la promo; el dueño corrigió (13-10-2026) que la
   // CRPE 46-72 lleva la suya. La promo es una carta aparte.
   "70-046": { image: "https://static.wikia.nocookie.net/myl-tcg/images/3/3e/CRPE-46-72.png/revision/latest?cb=20220925051659&path-prefix=es" },
+  // Mesalina, Leyendas - Primera Era 2.0 #113: TOR le sirve la imagen de
+  // Cabracán (151/113.png). La carta impresa (foto del dueño, 29-12-2026) es
+  // la Mesalina de La Cofradía «82 - 170 / Primera Edición» (ilustrador Gabriel
+  // Rodríguez), la misma imagen que TOR tiene para cofradia #082.
+  "151-113": { image: "https://api.myl.cl/static/cards/61/082.png" },
 };
 
 // Cartas ESPECIALES de Leyendas - Primera Era 1.0 y 2.0 (TOR las numera
