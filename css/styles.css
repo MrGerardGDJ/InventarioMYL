@@ -1319,3 +1319,5 @@ main { padding: 0; }
 .rank-hist { margin: 8px 0; font-size: 13px; }
 .rank-hist summary { cursor: pointer; }
 #rank-box a.btn { text-decoration: none; }
+.rank-when { font-size: 12px; }
+.rank-hist > div { padding: 3px 0; }

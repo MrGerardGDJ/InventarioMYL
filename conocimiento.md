@@ -378,6 +378,10 @@ alguna carta de `leyendas_primera_era_4_0`, hay que corregirla a mano en
 
 ## Registro de cambios
 
+### 2027-01-02 (150ª iteración) — «Mi ranking»: historial solo de subidas y bajadas
+
+- `rankHist` (en `profile`, viaja a Supabase con la sincronización) registra solo cuando cambia la **posición** en la temporada (antes también con cambios de puntos); hasta 200 cambios. El indicador ▲/▼ muestra el último cambio con su fecha y se mantiene aunque las consultas siguientes den la misma posición. Lista «Subidas y bajadas» con los últimos 20.
+
 ### 2027-01-02 (149ª iteración) — «Mi ranking»: complemento 1.1.0 para Firefox en Android
 
 - El dueño lo instaló en Firefox para Android y «no carga información» (sin mensaje; causa exacta **sin confirmar**). Debilidad encontrada: en Android el navegador puede recargar la pestaña del catálogo mientras está al frente la de torneos; la búsqueda vivía solo en memoria y el resultado se descartaba.
