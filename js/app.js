@@ -25,6 +25,7 @@ import * as cloud from "./cloud.js";
 import { NO_STRENGTH_TYPES } from "./icons.js";
 import { importEditionFromWiki } from "./wiki-import.js";
 import { openScanner } from "./scanner.js";
+import * as ranking from "./ranking.js";
 
 /* ===================== Estado global ===================== */
 const state = {
@@ -4365,7 +4366,7 @@ function renderProfileModal() {
   $("#profile-clear").classList.toggle("hidden", !num);
   $("#profile-error").classList.add("hidden");
 }
-function openProfileModal() { renderProfileModal(); $("#profile-modal").classList.remove("hidden"); }
+function openProfileModal() { renderProfileModal(); $("#profile-modal").classList.remove("hidden"); ranking.open(); }
 function closeProfileModal() { $("#profile-modal").classList.add("hidden"); }
 function bindProfileEvents() {
   $("#open-profile").addEventListener("click", openProfileModal);
@@ -4391,7 +4392,12 @@ function bindProfileEvents() {
     catch { showToast(txt, 4000); }
   });
   // Si llega un cambio desde otro dispositivo con el modal abierto, se refresca
-  store.onChange(() => { if (!$("#profile-modal").classList.contains("hidden") && document.activeElement !== $("#profile-id")) renderProfileModal(); });
+  store.onChange(() => {
+    if ($("#profile-modal").classList.contains("hidden")) return;
+    if (document.activeElement !== $("#profile-id")) renderProfileModal();
+    ranking.refresh();
+  });
+  ranking.init({ toast: showToast, beforeSave: quietPull });
 }
 
 function bindSyncEvents() {

@@ -378,6 +378,16 @@ alguna carta de `leyendas_primera_era_4_0`, hay que corregirla a mano en
 
 ## Registro de cambios
 
+### 2027-01-01 (148ª iteración) — «Mi ranking» en el perfil, con complemento de navegador
+
+- Pedido del dueño: ver automáticamente en su perfil la posición que tiene en el ranking de `torneos.myl.cl`.
+- **Por qué no se usa la API**: la web de torneos consulta `https://api2.myl.cl/graphql` (`RankingListV2`), que responde «Acceso denegado» a pedidos sin las cabeceras cifradas de su propia web y no admite otros orígenes; a un navegador automático en la nube le responde 403 en el preflight. Es un control de acceso: **no falsificar esas cabeceras ni disfrazar un bot**. Si MyL da acceso, conectar en `js/ranking.js`.
+- **Solución**: `extras/ranking-myl.user.js` (Tampermonkey; PC y Firefox para Android; Brave/Chrome de Android no aceptan extensiones). Al abrir el perfil, el catálogo pide la búsqueda por `postMessage`; el complemento abre la página pública de la temporada en otra pestaña, avanza con sus botones de paginación (700 ms entre páginas), lee la tabla, guarda el resultado con `GM_setValue` y cierra la pestaña.
+- Detalles de la página de torneos: 32 jugadores por página, sin buscador y el código #CL sale vacío para usuarios normales → se busca **por nombre** (sin tildes ni mayúsculas; si solo hay parecidos y son varios, se informan y no se elige). **La vista de celular muestra mal la posición** (calcula con 20 por página); se lee la tabla de escritorio, que está en el DOM aunque esté oculta.
+- `js/ranking.js`: automático máx. cada 6 h (30 min tras un intento fallido) y botón «Actualizar ahora»; parte por la última página donde apareció; historial de 60 cambios. Datos en `profile` (`rankName`, `rankUrl`, `rank`, `rankHist`), sincronizados; antes de guardar hace `quietPull()` para no pisar cambios de otro dispositivo. El nombre se escribe en el perfil, **no en el repo** (es público). El enlace de la temporada se cambia a mano en cada temporada.
+- Al cambiar el complemento hay que subir `@version` para que Tampermonkey lo actualice.
+- Probado con Playwright contra una **réplica** de la página (1.179 jugadores, 37 páginas) en escritorio y celular. **Falta la prueba contra el sitio real y en Tampermonkey real** (la hace el dueño).
+
 ### 2026-12-29 (147ª iteración) — Mesalina (Leyendas PE 2.0 #113): imagen equivocada de la API
 
 - El dueño mandó foto de su carta: Mesalina de Leyendas 2.0 es la reimpresión de **La Cofradía «82 - 170 / Primera Edición»** (Vampiro 3/3, ilustrador Gabriel Rodríguez). TOR le sirve `151/113.png`, que es la imagen de **Cabracán**. Como indicó el dueño, la imagen real de Mesalina 2.0 está en `151/145.png`, que TOR le asigna a **Chiang Shih #145** (imágenes cruzadas). Corregido en `data/cards.json` y en `IMAGE_CORRECTIONS` de `scraper/corrections.js` (para que sobreviva al scraper semanal): `151-113` → `151/145.png`; `151-145` (Chiang Shih) → `154/245.png`, su impresión idéntica de Leyendas 1.0 («119 - 236 / Primera Edición», Mauricio Herrera). La habilidad vacía de TOR se completa desde el Oráculo (carta 107).
