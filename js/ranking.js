@@ -8,6 +8,8 @@ import * as store from "./store.js";
 const AUTO_MS = 6 * 3600 * 1000;      // actualización automática al abrir el perfil: máx. cada 6 h
 const REINTENTO_MS = 30 * 60 * 1000;  // tras un intento fallido, espera antes de repetir solo
 const TIMEOUT_MS = 4 * 60 * 1000;     // sin avances en este tiempo = se da por perdida
+const RESULTADO_MS = 24 * 3600 * 1000; // un resultado más viejo que esto se ignora
+const VERSION_MIN = "1.1.0";          // complemento anterior: pedir que se actualice
 const URL_OK = /^https:\/\/torneos\.myl\.cl\/ranking\/season\/\d+\/\d+(\/[\w-]*)?\/?$/;
 const SCRIPT_URL = "./extras/ranking-myl.user.js";
 
@@ -39,7 +41,7 @@ function buscar() {
   aviso = "";
   store.setSetting("rankTry", Date.now());
   armarTimeout();
-  post("search", { id: busqueda.id, url: p.rankUrl, name: mismo && r.name ? r.name : p.rankName, page: mismo ? r.page : 0 });
+  post("search", { id: busqueda.id, url: p.rankUrl, query: p.rankName, name: mismo && r.name ? r.name : p.rankName, page: mismo ? r.page : 0 });
   render();
 }
 function armarTimeout() {
@@ -48,9 +50,16 @@ function armarTimeout() {
 }
 
 async function recibir(d) {
-  if (!busqueda || !d || d.id !== busqueda.id) return;
-  const b = busqueda;
-  clearTimeout(b.timer); busqueda = null;
+  // No exige que la búsqueda siga en memoria: en Android el navegador puede
+  // recargar el catálogo mientras se usa la pestaña de torneos. Basta con que el
+  // resultado sea de estos mismos datos y reciente.
+  const p0 = store.getProfile();
+  const propia = busqueda && d && d.id === busqueda.id;
+  const calza = d && d.query === p0.rankName && d.url === p0.rankUrl && Date.now() - Number(d.at || 0) < RESULTADO_MS;
+  if (!propia && !calza) return;
+  const b = propia ? busqueda : { name: p0.rankName, url: p0.rankUrl };
+  if (busqueda) clearTimeout(busqueda.timer);
+  busqueda = null; aviso = "";
   if (d.error) aviso = MENSAJES[d.error] || MENSAJES.lectura;
   else if (!d.found) {
     const c = Array.isArray(d.candidates) ? d.candidates.slice(0, 8).map(String) : [];
@@ -115,7 +124,8 @@ export function render() {
     ${busqueda ? `<p class="rank-busy"><i class="ph ph-circle-notch"></i> Buscando en torneos…${busqueda.pages ? ` página ${busqueda.done} de ${busqueda.pages}` : ""}</p>` : ""}
     ${aviso ? `<p class="profile-error">${esc(aviso)}</p>` : ""}
     ${ultimos.length > 1 ? `<details class="rank-hist"><summary>Historial</summary>${ultimos.map((h) => `<div><span class="muted">${fecha(h.at)}</span> <b>#${esc(h.pos)}</b> · ${esc(h.points ?? "—")} pts</div>`).join("")}</details>` : ""}
-    ${script ? "" : `<p class="muted">Para que se busque sola en este navegador instala <a href="https://www.tampermonkey.net/" target="_blank" rel="noopener">Tampermonkey</a> y luego <a href="${SCRIPT_URL}" target="_blank" rel="noopener">el complemento</a>, y recarga esta página.</p>`}
+    ${script ? (script < VERSION_MIN ? `<p class="profile-error">Tienes una versión antigua del complemento (${esc(script)}). <a href="${SCRIPT_URL}" target="_blank" rel="noopener">Toca aquí para actualizarlo</a> y recarga esta página.</p>` : `<p class="muted rank-ok"><i class="ph ph-check-circle"></i> Complemento activo (${esc(script)})</p>`)
+      : `<p class="profile-error">Complemento no detectado en este navegador.</p><p class="muted">Para que se busque sola instala <a href="https://www.tampermonkey.net/" target="_blank" rel="noopener">Tampermonkey</a> y luego <a href="${SCRIPT_URL}" target="_blank" rel="noopener">el complemento</a>, y recarga esta página. Si ya lo instalaste, revisa que Tampermonkey y el script «Mi ranking MyL» estén activados.</p>`}
     <div class="sync-row">
       ${script ? `<button class="btn primary" id="rank-go" ${busqueda ? "disabled" : ""}><i class="ph ph-arrows-clockwise"></i> Actualizar ahora</button>` : ""}
       <a class="btn" href="${esc(p.rankUrl)}" target="_blank" rel="noopener">Ver ranking</a>
@@ -143,10 +153,12 @@ export function open() {
 
 export function init(options) {
   deps = { ...deps, ...options };
+  // Al volver a esta pestaña, pide el resultado que haya quedado esperando
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") post("ping"); });
   window.addEventListener("message", (e) => {
     const m = e.data;
     if (e.origin !== location.origin || !m || m.app !== "myl-rank" || m.from !== "script") return;
-    if (m.type === "pong") { const nuevo = !script; script = String(m.data?.version || "1"); if (nuevo) refresh(); }
+    if (m.type === "pong") { const nuevo = !script; script = String(m.data?.version || "1"); if (nuevo) { post("ping"); refresh(); } }
     else if (m.type === "progress" && busqueda && m.data?.id === busqueda.id) { busqueda.done = int(m.data.done); busqueda.pages = int(m.data.pages); armarTimeout(); refresh(); }
     else if (m.type === "result") recibir(m.data);
   });

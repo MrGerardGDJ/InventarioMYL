@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Mi ranking MyL (catálogo)
 // @namespace    inventario-myl
-// @version      1.0.0
+// @version      1.1.0
 // @description  Busca tu posición en el ranking de torneos.myl.cl y la muestra en tu perfil del catálogo.
 // @match        https://mrgerardgdj.github.io/InventarioMYL/*
 // @match        https://torneos.myl.cl/ranking/season/*
@@ -23,7 +23,7 @@
    contraseñas, y en torneos no hace nada si el catálogo no lo pidió. */
 (function () {
   "use strict";
-  const VERSION = "1.0.0";
+  const VERSION = "1.1.0";
   const URL_OK = /^https:\/\/torneos\.myl\.cl\/ranking\/season\/\d+\/\d+(\/[\w-]*)?\/?$/;
   const JOB_TTL = 10 * 60 * 1000;
   const PAUSA = 700; // ms entre páginas: a ritmo de persona
@@ -43,10 +43,12 @@
       if (e.origin !== location.origin || !m || m.app !== "myl-rank" || m.from !== "page") return;
       if (m.type === "ping") { post("pong", { version: VERSION }); entregar(); return; }
       if (m.type !== "search") return;
-      const { url, name, page, id } = m.data || {};
+      const { url, name, page, id, query } = m.data || {};
       if (!URL_OK.test(url || "") || !name) { post("result", { id, error: "url" }); return; }
       GM_deleteValue("result");
-      GM_setValue("job", { id, url, name: String(name), page: Number(page) || 0, at: Date.now() });
+      const job = { id, url, name: String(name), query: String(query || name), page: Number(page) || 0, at: Date.now() };
+      GM_setValue("job", job);
+      GM_setValue("ultimo", job); // para el botón manual en la página de torneos
       // En Android la pestaña va al frente: en segundo plano el sistema la congela
       GM_openInTab(url, { active: /Android/i.test(navigator.userAgent), insert: true, setParent: true });
     });
@@ -57,16 +59,39 @@
 
   /* ---------- Lado torneos: recorrer la tabla ---------- */
   async function torneos() {
-    const job = GM_getValue("job", null);
-    if (!job || Date.now() - job.at > JOB_TTL) return;
     const ruta = (u) => new URL(u).pathname.split("/").slice(0, 5).join("/"); // /ranking/season/juego/temporada
-    if (ruta(job.url) !== ruta(location.href)) return;
-    GM_deleteValue("job"); // un pedido = una búsqueda
+    const sirve = (j) => j && j.url && ruta(j.url) === ruta(location.href);
+    let job = null;
+    for (let i = 0; i < 10 && !job; i++) { // el pedido puede tardar un poco en llegar a esta pestaña
+      const j = GM_getValue("job", null);
+      if (sirve(j) && Date.now() - j.at < JOB_TTL) job = j; else await sleep(200);
+    }
+    if (job) { GM_deleteValue("job"); await correr(job, true); return; } // un pedido = una búsqueda
+    const ult = GM_getValue("ultimo", null);
+    if (sirve(ult)) cartel("Buscar mi posición para el catálogo", () => correr({ ...ult, id: "manual" }, false));
+  }
+  async function correr(job, auto) {
+    cartel(`Buscando a «${job.name}»… cargando el ranking`);
     let res;
     try { res = await buscar(job); } catch (e) { res = { error: e && e.code ? e.code : "lectura" }; }
-    GM_setValue("result", { id: job.id, at: Date.now(), ...res });
-    await sleep(400);
-    window.close();
+    GM_setValue("result", { id: job.id, url: job.url, query: job.query || job.name, at: Date.now(), ...res });
+    const otra = () => correr({ ...job, id: "manual" }, false);
+    if (res.found) cartel(`Listo: posición #${res.pos}. Vuelve al catálogo.`);
+    else if (res.error) cartel(res.error === "carga" ? "El ranking no cargó en esta página. Toca para reintentar." : "No pude leer el ranking. Toca para reintentar.", otra);
+    else cartel(`No encontré a «${job.name}». Revisa el nombre en el catálogo.`, otra);
+    // En el teléfono, si falló, la pestaña queda abierta para que se vea el motivo
+    if (auto && (res.found || !/Android/i.test(navigator.userAgent))) { await sleep(900); window.close(); }
+  }
+  // Aviso fijo sobre la página de torneos: dice qué está pasando (o es un botón)
+  function cartel(texto, accion) {
+    let b = document.getElementById("myl-rank-cartel");
+    if (!b) {
+      b = document.createElement("button"); b.id = "myl-rank-cartel"; b.type = "button";
+      Object.assign(b.style, { position: "fixed", left: "12px", right: "12px", bottom: "16px", zIndex: "2147483647", padding: "14px 16px", borderRadius: "12px",
+        border: "2px solid #b5abfc", background: "#161826", color: "#fff", font: "600 15px/1.35 system-ui, sans-serif", textAlign: "center", maxWidth: "560px", margin: "0 auto" });
+      document.body.appendChild(b);
+    }
+    b.textContent = texto; b.style.cursor = accion ? "pointer" : "default"; b.onclick = accion || null;
   }
 
   const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9ñ ]/g, " ").replace(/\s+/g, " ").trim();
@@ -118,6 +143,7 @@
       const p = paginas().actual;
       if (vistas.has(p)) return null;
       vistas.add(p);
+      cartel(`Buscando a «${job.name}»… página ${vistas.size} de ${N}`);
       GM_setValue("progress", { id: job.id, done: vistas.size, pages: N, at: Date.now() });
       for (const f of filas()) {
         if (norm(f.name) === norm(job.name)) return { ...f, page: p };
