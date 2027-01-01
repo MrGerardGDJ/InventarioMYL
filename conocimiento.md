@@ -397,7 +397,7 @@ alguna carta de `leyendas_primera_era_4_0`, hay que corregirla a mano en
 - Detalles de la página de torneos: 32 jugadores por página, sin buscador y el código #CL sale vacío para usuarios normales → se busca **por nombre** (sin tildes ni mayúsculas; si solo hay parecidos y son varios, se informan y no se elige). **La vista de celular muestra mal la posición** (calcula con 20 por página); se lee la tabla de escritorio, que está en el DOM aunque esté oculta.
 - `js/ranking.js`: automático máx. cada 6 h (30 min tras un intento fallido) y botón «Actualizar ahora»; parte por la última página donde apareció; historial de 60 cambios. Datos en `profile` (`rankName`, `rankUrl`, `rank`, `rankHist`), sincronizados; antes de guardar hace `quietPull()` para no pisar cambios de otro dispositivo. El nombre se escribe en el perfil, **no en el repo** (es público). El enlace de la temporada se cambia a mano en cada temporada.
 - Al cambiar el complemento hay que subir `@version` para que Tampermonkey lo actualice.
-- Probado con Playwright contra una **réplica** de la página (1.179 jugadores, 37 páginas) en escritorio y celular. **Falta la prueba contra el sitio real y en Tampermonkey real** (la hace el dueño).
+- Probado con Playwright contra una **réplica** de la página (1.179 jugadores, 37 páginas) en escritorio y celular. **Confirmado por el dueño el 2027-01-02** en el sitio real, con Firefox para Android y Tampermonkey 5.5.1 (complemento 1.1.0): devolvió su posición. El «no carga información» inicial era que el script no estaba instalado, solo Tampermonkey.
 
 ### 2026-12-29 (147ª iteración) — Mesalina (Leyendas PE 2.0 #113): imagen equivocada de la API
 
