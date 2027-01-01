@@ -1304,3 +1304,18 @@ main { padding: 0; }
   .cards-grid .badge-num.special ~ .badge-qty { top: 30px; }
   .cards-grid .badge-str ~ .badge-num.special ~ .badge-qty, .cards-grid .badge-cost ~ .badge-num.special ~ .badge-qty { top: 54px; }
 }
+
+/* ===== Mi ranking (perfil) ===== */
+.rank-card { margin: 10px 0; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-2, rgba(255,255,255,0.03)); }
+.rank-pos { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.rank-pos strong { font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.rank-delta { font-size: 12.5px; font-weight: 600; }
+.rank-delta.up { color: var(--ok); }
+.rank-delta.down { color: var(--danger); }
+.rank-stats { display: flex; gap: 14px; flex-wrap: wrap; margin: 6px 0 8px; font-size: 13.5px; }
+.rank-busy i { display: inline-block; animation: rank-spin 1s linear infinite; }
+@keyframes rank-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .rank-busy i { animation: none; } }
+.rank-hist { margin: 8px 0; font-size: 13px; }
+.rank-hist summary { cursor: pointer; }
+#rank-box a.btn { text-decoration: none; }
