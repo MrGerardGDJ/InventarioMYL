@@ -74,21 +74,27 @@ async function recibir(d) {
       query: b.name, url: b.url, at: Date.now() };
     const hist = Array.isArray(store.getProfile().rankHist) ? store.getProfile().rankHist.slice() : [];
     const ult = hist[hist.length - 1];
-    if (!ult || ult.pos !== rank.pos || ult.points !== rank.points || ult.url !== rank.url) hist.push({ at: rank.at, pos: rank.pos, points: rank.points, url: rank.url });
-    store.setProfile({ rank, rankHist: hist.slice(-60) });
+    if (!ult || ult.pos !== rank.pos || ult.url !== rank.url) hist.push( // solo subidas y bajadas
+      { at: rank.at, pos: rank.pos, points: rank.points, url: rank.url });
+    store.setProfile({ rank, rankHist: hist.slice(-200) });
     deps.toast(`Ranking: estás en la posición ${rank.pos}`);
   }
   render();
 }
 
 const fecha = (t) => new Date(t).toLocaleString("es-CL", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
-function cambio(hist, r) {
-  const h = hist.filter((x) => x.url === r.url);
-  if (h.length < 2) return "";
-  const d = h[h.length - 2].pos - h[h.length - 1].pos;
-  if (!d) return "";
-  return `<span class="rank-delta ${d > 0 ? "up" : "down"}">${d > 0 ? "▲ subiste" : "▼ bajaste"} ${esc(Math.abs(d))}</span>`;
+// Cambios de posición de una temporada, del más antiguo al más nuevo; cada uno
+// con `d` = puestos ganados (+) o perdidos (−) respecto del anterior.
+function cambios(hist, url) {
+  const out = [];
+  for (const x of hist.filter((h) => h.url === url)) {
+    const prev = out[out.length - 1];
+    if (prev && prev.pos === x.pos) continue;
+    out.push({ ...x, d: prev ? prev.pos - x.pos : 0 });
+  }
+  return out;
 }
+const flecha = (d, largo) => d ? `<span class="rank-delta ${d > 0 ? "up" : "down"}">${d > 0 ? "▲" : "▼"}${largo ? (d > 0 ? " subiste" : " bajaste") : ""} ${esc(Math.abs(d))}</span>` : "";
 
 export function render() {
   const box = $("#rank-box");
@@ -114,16 +120,16 @@ export function render() {
     return;
   }
   const vale = r && r.url === p.rankUrl && r.query === p.rankName;
-  const ultimos = hist.filter((x) => x.url === p.rankUrl).slice(-5).reverse();
+  const todos = cambios(hist, p.rankUrl), ult = todos[todos.length - 1];
   box.innerHTML = `
     ${vale ? `<div class="rank-card">
-        <div class="rank-pos"><strong>#${esc(r.pos)}</strong>${r.total ? `<span class="muted">de ${esc(r.total)}</span>` : ""}${cambio(hist, r)}</div>
+        <div class="rank-pos"><strong>#${esc(r.pos)}</strong>${r.total ? `<span class="muted">de ${esc(r.total)}</span>` : ""}${ult && ult.d ? flecha(ult.d, true) + `<span class="muted rank-when">el ${fecha(ult.at)}</span>` : ""}</div>
         <div class="rank-stats">${[["Puntos", r.points], ["Torneos", r.tournaments], ["V/E/D", r.v === null ? null : `${r.v}/${r.e}/${r.d}`]].filter((x) => x[1] !== null && x[1] !== undefined).map(([k, v]) => `<span><b>${esc(v)}</b> ${k}</span>`).join("")}</div>
-        <div class="muted">${esc(r.name)}${r.season ? " · " + esc(r.season) : ""}<br>Actualizado: ${fecha(r.at)}</div>
+        <div class="muted">${esc(r.name)}${r.season ? " · " + esc(r.season) : ""}<br>Última consulta: ${fecha(r.at)}</div>
       </div>` : `<p class="muted">Aún no hay una posición guardada para <b>${esc(p.rankName)}</b>.</p>`}
     ${busqueda ? `<p class="rank-busy"><i class="ph ph-circle-notch"></i> Buscando en torneos…${busqueda.pages ? ` página ${busqueda.done} de ${busqueda.pages}` : ""}</p>` : ""}
     ${aviso ? `<p class="profile-error">${esc(aviso)}</p>` : ""}
-    ${ultimos.length > 1 ? `<details class="rank-hist"><summary>Historial</summary>${ultimos.map((h) => `<div><span class="muted">${fecha(h.at)}</span> <b>#${esc(h.pos)}</b> · ${esc(h.points ?? "—")} pts</div>`).join("")}</details>` : ""}
+    ${todos.length > 1 ? `<details class="rank-hist"><summary>Subidas y bajadas (${todos.length - 1})</summary>${todos.slice(-20).reverse().map((h) => `<div><span class="muted">${fecha(h.at)}</span> <b>#${esc(h.pos)}</b> ${h.d ? flecha(h.d) : `<span class="muted">primer registro</span>`}</div>`).join("")}</details>` : ""}
     ${script ? (script < VERSION_MIN ? `<p class="profile-error">Tienes una versión antigua del complemento (${esc(script)}). <a href="${SCRIPT_URL}" target="_blank" rel="noopener">Toca aquí para actualizarlo</a> y recarga esta página.</p>` : `<p class="muted rank-ok"><i class="ph ph-check-circle"></i> Complemento activo (${esc(script)})</p>`)
       : `<p class="profile-error">Complemento no detectado en este navegador.</p><p class="muted">Para que se busque sola instala <a href="https://www.tampermonkey.net/" target="_blank" rel="noopener">Tampermonkey</a> y luego <a href="${SCRIPT_URL}" target="_blank" rel="noopener">el complemento</a>, y recarga esta página. Si ya lo instalaste, revisa que Tampermonkey y el script «Mi ranking MyL» estén activados.</p>`}
     <div class="sync-row">
