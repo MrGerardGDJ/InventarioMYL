@@ -378,6 +378,13 @@ alguna carta de `leyendas_primera_era_4_0`, hay que corregirla a mano en
 
 ## Registro de cambios
 
+### 2027-01-02 (149ª iteración) — «Mi ranking»: complemento 1.1.0 para Firefox en Android
+
+- El dueño lo instaló en Firefox para Android y «no carga información» (sin mensaje; causa exacta **sin confirmar**). Debilidad encontrada: en Android el navegador puede recargar la pestaña del catálogo mientras está al frente la de torneos; la búsqueda vivía solo en memoria y el resultado se descartaba.
+- El resultado ahora lleva `query` y `url` y se acepta si corresponde a los datos del perfil y tiene menos de 24 h, aunque el catálogo se haya recargado; al cargar o volver a la pestaña el catálogo pide el resultado pendiente.
+- En torneos aparece un aviso fijo abajo con el avance o el error. Si la pestaña se abrió a mano, ese aviso es un botón «Buscar mi posición para el catálogo». En Android, si falla, la pestaña queda abierta para ver el motivo.
+- El perfil dice si el complemento está activo (y su versión), desactualizado o no detectado.
+
 ### 2027-01-01 (148ª iteración) — «Mi ranking» en el perfil, con complemento de navegador
 
 - Pedido del dueño: ver automáticamente en su perfil la posición que tiene en el ranking de `torneos.myl.cl`.
