@@ -378,6 +378,12 @@ alguna carta de `leyendas_primera_era_4_0`, hay que corregirla a mano en
 
 ## Registro de cambios
 
+### 2027-01-02 (151ª iteración) — «Mi ranking»: gráfico en el tiempo
+
+- `js/ranking-chart.js` (SVG propio, sin librerías): Posición (eje invertido, arriba = mejor) o Puntos, con rango 30 días / 6 meses / Todo; detalle al tocar o con flechas; mejor posición y cambio neto del período (de la temporada más reciente). Las temporadas no se unen: línea punteada entre ellas.
+- Datos: `profile.rankLog`, **una entrada por día con consulta** (la última), compacta `[segundos, posición, puntos, total, "juego/temporada"]`, máx. 1.000 días; nombres en `profile.rankSeasons`. Si no existe, parte de `rankHist` + `rank`. Viaja a Supabase con el resto. `rankHist` sigue siendo solo de subidas y bajadas.
+- En navegadores sin complemento (p. ej. Brave en Android) ya no sale advertencia en rojo si hay datos: queda como ayuda plegada.
+
 ### 2027-01-02 (150ª iteración) — «Mi ranking»: historial solo de subidas y bajadas
 
 - `rankHist` (en `profile`, viaja a Supabase con la sincronización) registra solo cuando cambia la **posición** en la temporada (antes también con cambios de puntos); hasta 200 cambios. El indicador ▲/▼ muestra el último cambio con su fecha y se mantiene aunque las consultas siguientes den la misma posición. Lista «Subidas y bajadas» con los últimos 20.
@@ -397,7 +403,7 @@ alguna carta de `leyendas_primera_era_4_0`, hay que corregirla a mano en
 - Detalles de la página de torneos: 32 jugadores por página, sin buscador y el código #CL sale vacío para usuarios normales → se busca **por nombre** (sin tildes ni mayúsculas; si solo hay parecidos y son varios, se informan y no se elige). **La vista de celular muestra mal la posición** (calcula con 20 por página); se lee la tabla de escritorio, que está en el DOM aunque esté oculta.
 - `js/ranking.js`: automático máx. cada 6 h (30 min tras un intento fallido) y botón «Actualizar ahora»; parte por la última página donde apareció; historial de 60 cambios. Datos en `profile` (`rankName`, `rankUrl`, `rank`, `rankHist`), sincronizados; antes de guardar hace `quietPull()` para no pisar cambios de otro dispositivo. El nombre se escribe en el perfil, **no en el repo** (es público). El enlace de la temporada se cambia a mano en cada temporada.
 - Al cambiar el complemento hay que subir `@version` para que Tampermonkey lo actualice.
-- Probado con Playwright contra una **réplica** de la página (1.179 jugadores, 37 páginas) en escritorio y celular. **Falta la prueba contra el sitio real y en Tampermonkey real** (la hace el dueño).
+- Probado con Playwright contra una **réplica** de la página (1.179 jugadores, 37 páginas) en escritorio y celular. **Confirmado por el dueño el 2027-01-02** en el sitio real, con Firefox para Android y Tampermonkey 5.5.1 (complemento 1.1.0): devolvió su posición. El «no carga información» inicial era que el script no estaba instalado, solo Tampermonkey.
 
 ### 2026-12-29 (147ª iteración) — Mesalina (Leyendas PE 2.0 #113): imagen equivocada de la API
 

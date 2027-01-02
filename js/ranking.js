@@ -4,6 +4,7 @@
    navegador del usuario abre la página pública, busca su nombre y devuelve el
    dato por window.postMessage. Sin complemento se muestra el último guardado. */
 import * as store from "./store.js";
+import { drawRankChart } from "./ranking-chart.js";
 
 const AUTO_MS = 6 * 3600 * 1000;      // actualización automática al abrir el perfil: máx. cada 6 h
 const REINTENTO_MS = 30 * 60 * 1000;  // tras un intento fallido, espera antes de repetir solo
@@ -76,10 +77,31 @@ async function recibir(d) {
     const ult = hist[hist.length - 1];
     if (!ult || ult.pos !== rank.pos || ult.url !== rank.url) hist.push( // solo subidas y bajadas
       { at: rank.at, pos: rank.pos, points: rank.points, url: rank.url });
-    store.setProfile({ rank, rankHist: hist.slice(-200) });
+    const p1 = store.getProfile(), key = clave(rank.url);
+    store.setProfile({ rank, rankHist: hist.slice(-200), rankLog: anotar(registro(p1), rank),
+      rankSeasons: { ...(p1.rankSeasons || {}), [key]: rank.season } });
     deps.toast(`Ranking: estás en la posición ${rank.pos}`);
   }
   render();
+}
+
+// Registro para el gráfico: la última consulta de cada día. Se guarda compacto:
+// [fecha en segundos, posición, puntos, total, "juego/temporada"].
+const MAX_DIAS = 1000;
+const clave = (url) => (String(url || "").match(/season\/(\d+\/\d+)/) || [])[1] || "";
+const dia = (ms) => new Date(ms).toLocaleDateString("sv"); // AAAA-MM-DD local
+function anotar(log, r) {
+  const x = [Math.round(r.at / 1000), r.pos, r.points, r.total, clave(r.url)];
+  const u = log[log.length - 1];
+  if (u && u[4] === x[4] && dia(u[0] * 1000) === dia(r.at)) return [...log.slice(0, -1), x];
+  return [...log, x].slice(-MAX_DIAS);
+}
+function registro(p) {
+  if (Array.isArray(p.rankLog) && p.rankLog.length) return p.rankLog;
+  // Datos anteriores a este registro: se parte de los cambios ya guardados
+  let log = [];
+  for (const h of Array.isArray(p.rankHist) ? p.rankHist : []) log = anotar(log, { total: null, ...h });
+  return p.rank ? anotar(log, p.rank) : log;
 }
 
 const fecha = (t) => new Date(t).toLocaleString("es-CL", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
@@ -129,14 +151,17 @@ export function render() {
       </div>` : `<p class="muted">Aún no hay una posición guardada para <b>${esc(p.rankName)}</b>.</p>`}
     ${busqueda ? `<p class="rank-busy"><i class="ph ph-circle-notch"></i> Buscando en torneos…${busqueda.pages ? ` página ${busqueda.done} de ${busqueda.pages}` : ""}</p>` : ""}
     ${aviso ? `<p class="profile-error">${esc(aviso)}</p>` : ""}
+    <div id="rank-chart" class="rank-chart"></div>
     ${todos.length > 1 ? `<details class="rank-hist"><summary>Subidas y bajadas (${todos.length - 1})</summary>${todos.slice(-20).reverse().map((h) => `<div><span class="muted">${fecha(h.at)}</span> <b>#${esc(h.pos)}</b> ${h.d ? flecha(h.d) : `<span class="muted">primer registro</span>`}</div>`).join("")}</details>` : ""}
     ${script ? (script < VERSION_MIN ? `<p class="profile-error">Tienes una versión antigua del complemento (${esc(script)}). <a href="${SCRIPT_URL}" target="_blank" rel="noopener">Toca aquí para actualizarlo</a> y recarga esta página.</p>` : `<p class="muted rank-ok"><i class="ph ph-check-circle"></i> Complemento activo (${esc(script)})</p>`)
-      : `<p class="profile-error">Complemento no detectado en este navegador.</p><p class="muted">Para que se busque sola instala <a href="https://www.tampermonkey.net/" target="_blank" rel="noopener">Tampermonkey</a> y luego <a href="${SCRIPT_URL}" target="_blank" rel="noopener">el complemento</a>, y recarga esta página. Si ya lo instalaste, revisa que Tampermonkey y el script «Mi ranking MyL» estén activados.</p>`}
+      : `<details class="rank-hist"${vale ? "" : " open"}><summary>${vale ? "Este navegador muestra lo guardado. ¿Buscar también desde aquí?" : "Complemento no detectado en este navegador"}</summary><p class="muted">Para que se busque sola instala <a href="https://www.tampermonkey.net/" target="_blank" rel="noopener">Tampermonkey</a> y luego <a href="${SCRIPT_URL}" target="_blank" rel="noopener">el complemento</a>, y recarga esta página. Si ya lo instalaste, revisa que Tampermonkey y el script «Mi ranking MyL» estén activados. En el teléfono solo funciona con Firefox.</p></details>`}
     <div class="sync-row">
       ${script ? `<button class="btn primary" id="rank-go" ${busqueda ? "disabled" : ""}><i class="ph ph-arrows-clockwise"></i> Actualizar ahora</button>` : ""}
       <a class="btn" href="${esc(p.rankUrl)}" target="_blank" rel="noopener">Ver ranking</a>
       <button class="btn" id="rank-edit">Cambiar datos</button>
     </div>`;
+  const datos = registro(p).map(([at, pos, points, total, key]) => ({ at: at * 1000, pos, points, total, key }));
+  if (datos.length) drawRankChart($("#rank-chart"), datos, p.rankSeasons);
   if ($("#rank-go")) $("#rank-go").onclick = buscar;
   $("#rank-edit").onclick = () => { editando = true; render(); };
 }
@@ -159,6 +184,7 @@ export function open() {
 
 export function init(options) {
   deps = { ...deps, ...options };
+  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (!$("#profile-modal").classList.contains("hidden")) refresh(); }, 200); });
   // Al volver a esta pestaña, pide el resultado que haya quedado esperando
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") post("ping"); });
   window.addEventListener("message", (e) => {
