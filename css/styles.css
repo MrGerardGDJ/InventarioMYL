@@ -1321,3 +1321,24 @@ main { padding: 0; }
 #rank-box a.btn { text-decoration: none; }
 .rank-when { font-size: 12px; }
 .rank-hist > div { padding: 3px 0; }
+
+/* Gráfico de Mi ranking */
+.rank-chart { --rc: #9184d9; margin: 12px 0; }
+[data-theme="light"] .rank-chart { --rc: #6f5fc4; }
+.rank-chart:empty { display: none; }
+.rc-controls { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 8px; }
+.rc-sum { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 13px; margin-bottom: 4px; }
+.rc-plot { position: relative; }
+.rc-plot svg { display: block; width: 100%; height: auto; touch-action: pan-y; outline: none; }
+.rc-plot svg:focus-visible { outline: 2px solid var(--rc); outline-offset: 3px; border-radius: 6px; }
+.rc-grid { stroke: var(--border); stroke-width: 1; }
+.rc-season { stroke: var(--text-45); stroke-width: 1; stroke-dasharray: 3 4; }
+.rc-tick { fill: var(--muted); font: 11px var(--font); font-variant-numeric: tabular-nums; }
+.rc-line { fill: none; stroke: var(--rc); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.rc-dot { fill: var(--rc); stroke: var(--rail); stroke-width: 2; }
+.rc-last { fill: var(--text); font: 700 12.5px var(--font); }
+.rc-cross { stroke: var(--text-45); stroke-width: 1; }
+.rc-focus { fill: none; stroke: var(--text); stroke-width: 2; }
+.rc-tip { position: absolute; pointer-events: none; padding: 7px 10px; border-radius: 8px; background: var(--bg-3); border: 1px solid var(--border-strong); box-shadow: var(--shadow); font-size: 12.5px; line-height: 1.45; color: var(--text); white-space: nowrap; }
+.rc-tip b { font-size: 14px; }
+.rc-note { font-size: 12px; margin: 4px 0 0; }

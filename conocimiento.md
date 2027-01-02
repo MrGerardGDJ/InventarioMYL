@@ -378,6 +378,12 @@ alguna carta de `leyendas_primera_era_4_0`, hay que corregirla a mano en
 
 ## Registro de cambios
 
+### 2027-01-02 (151ª iteración) — «Mi ranking»: gráfico en el tiempo
+
+- `js/ranking-chart.js` (SVG propio, sin librerías): Posición (eje invertido, arriba = mejor) o Puntos, con rango 30 días / 6 meses / Todo; detalle al tocar o con flechas; mejor posición y cambio neto del período (de la temporada más reciente). Las temporadas no se unen: línea punteada entre ellas.
+- Datos: `profile.rankLog`, **una entrada por día con consulta** (la última), compacta `[segundos, posición, puntos, total, "juego/temporada"]`, máx. 1.000 días; nombres en `profile.rankSeasons`. Si no existe, parte de `rankHist` + `rank`. Viaja a Supabase con el resto. `rankHist` sigue siendo solo de subidas y bajadas.
+- En navegadores sin complemento (p. ej. Brave en Android) ya no sale advertencia en rojo si hay datos: queda como ayuda plegada.
+
 ### 2027-01-02 (150ª iteración) — «Mi ranking»: historial solo de subidas y bajadas
 
 - `rankHist` (en `profile`, viaja a Supabase con la sincronización) registra solo cuando cambia la **posición** en la temporada (antes también con cambios de puntos); hasta 200 cambios. El indicador ▲/▼ muestra el último cambio con su fecha y se mantiene aunque las consultas siguientes den la misma posición. Lista «Subidas y bajadas» con los últimos 20.
